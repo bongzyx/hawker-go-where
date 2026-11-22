@@ -26,12 +26,12 @@ export const STATE_VAR: Record<State, string> = {
 };
 
 /** Colour + shape, so status never relies on colour alone. */
-export function StatusDot({ state, size = 10 }: { state: State; size?: number }) {
+export function StatusDot({ state, size = 10, className = "" }: { state: State; size?: number; className?: string }) {
   const closed = state === "closed" || state === "works";
   return (
     <span
       aria-hidden
-      className="inline-block shrink-0 rounded-full"
+      className={`inline-block shrink-0 rounded-full ${className}`}
       style={{
         width: size,
         height: size,

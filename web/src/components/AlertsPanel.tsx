@@ -8,7 +8,8 @@ import { del, post, put } from "../lib/api";
 import { formatRange, relativeDays } from "../lib/dates";
 import { closureLabel, statusOn, statusSentence } from "../lib/status";
 import { confirmAction, haptics, isTelegram, openExternal, requestWriteAccess } from "../lib/telegram";
-import { BannerView, Button, Card, CardTitle, Notice, PanelHeader, ToggleRow, formatStamp } from "./ui";
+import { BannerView, Button, Card, CardTitle, Notice, PanelHeader, Phrases, ToggleRow, formatStamp } from "./ui";
+import { FavButton } from "./hawker";
 import { StatusDot } from "./viz";
 
 const BOT = (import.meta.env.VITE_TG_BOT_USERNAME as string | undefined) || "HawkerGoWhereBot";
@@ -283,10 +284,10 @@ function Subscribed({ account, me, hawkers, favourites, onToggleFavourite, onOpe
       <Card>
         <CardTitle icon={<BellRing />}>Coming up</CardTitle>
         {upcoming.length ? (
-          <ul className="-mx-1 flex flex-col">
+          <ul className="-mx-2 -mb-2 flex flex-col">
             {upcoming.slice(0, 12).map(({ hawker, closure, on }) => (
               <li key={`${hawker.id}-${closure.start}`}>
-                <button type="button" onClick={() => onOpenHawker(hawker.id)} className="row flex w-full items-start gap-3 rounded-xl px-1 py-2 text-left">
+                <button type="button" onClick={() => onOpenHawker(hawker.id)} className="row flex w-full items-start gap-3 rounded-xl px-3 py-2 text-left">
                   <span
                     className="mt-1.5 size-2 shrink-0 rounded-sm"
                     style={{ background: closure.kind === "works" ? "var(--status-works)" : "var(--status-closed)" }}
@@ -294,7 +295,7 @@ function Subscribed({ account, me, hawkers, favourites, onToggleFavourite, onOpe
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-[14px] font-medium">{hawker.name}</span>
                     <span className="block text-[13px] text-secondary">
-                      {closureLabel(closure)} · {formatRange(closure.start, closure.end, Number(today.slice(0, 4)))}
+                      <Phrases parts={[closureLabel(closure), formatRange(closure.start, closure.end, Number(today.slice(0, 4)))]} />
                     </span>
                   </span>
                   <span className="shrink-0 pt-0.5 text-right text-[12px] text-secondary">
@@ -316,29 +317,20 @@ function Subscribed({ account, me, hawkers, favourites, onToggleFavourite, onOpe
           Watching
         </CardTitle>
         {watched.length ? (
-          <ul className="-mx-1 flex flex-col">
+          <ul className="-mx-2 -mb-2 flex flex-col">
             {watched.map((h) => {
               const status = statusOn(h, today);
               return (
-                <li key={h.id} className="flex items-center gap-1">
-                  <button type="button" onClick={() => onOpenHawker(h.id)} className="row flex min-w-0 flex-1 items-center gap-3 rounded-xl px-1 py-2 text-left">
-                    <StatusDot state={status.state} size={9} />
+                // The whole row (star included) is one hover surface; the star gets its own on top.
+                <li key={h.id} className="row flex items-center rounded-xl pr-1">
+                  <button type="button" onClick={() => onOpenHawker(h.id)} className="flex min-w-0 flex-1 items-center gap-3 rounded-xl py-2 pl-3 text-left">
+                    <StatusDot state={status.state} size={9} className="mt-1.5 self-start" />
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-[14px] font-medium">{h.name}</span>
                       <span className="block truncate text-[13px] text-secondary">{statusSentence(status, today, today)}</span>
                     </span>
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      haptics.tap();
-                      onToggleFavourite(h.id);
-                    }}
-                    aria-label={`Stop watching ${h.name}`}
-                    className="pressable grid size-10 shrink-0 place-items-center rounded-full"
-                  >
-                    <Star size={17} fill="var(--status-soon)" color="var(--status-soon)" />
-                  </button>
+                  <FavButton on onToggle={() => onToggleFavourite(h.id)} label={h.name} />
                 </li>
               );
             })}

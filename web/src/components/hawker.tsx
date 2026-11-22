@@ -5,11 +5,12 @@ import { formatRange, relativeDays } from "../lib/dates";
 import { formatDistance } from "../lib/hooks";
 import { closureLabel, closureLength, statusSentence, type HawkerStatus } from "../lib/status";
 import { haptics, openExternal, share } from "../lib/telegram";
+import { Phrases, splitPhrases } from "./ui";
 import { StatusDot, StatusPill, YearTimeline } from "./viz";
 
 export type Row = { hawker: Hawker; status: HawkerStatus; distance: number | null };
 
-function FavButton({ on, onToggle, label }: { on: boolean; onToggle: () => void; label: string }) {
+export function FavButton({ on, onToggle, label }: { on: boolean; onToggle: () => void; label: string }) {
   return (
     <button
       type="button"
@@ -20,7 +21,7 @@ function FavButton({ on, onToggle, label }: { on: boolean; onToggle: () => void;
       }}
       aria-pressed={on}
       aria-label={on ? `Remove ${label} from favourites` : `Add ${label} to favourites`}
-      className="pressable grid size-10 shrink-0 place-items-center rounded-full"
+      className="pressable grid size-10 shrink-0 place-items-center rounded-full hover:bg-(--state-press)"
     >
       <Star
         size={18}
@@ -60,7 +61,7 @@ export function HawkerRow({
         onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), onOpen())}
         className="row flex items-center gap-3 rounded-2xl py-3 pr-1.5 pl-3.5"
       >
-        <StatusDot state={status.state} />
+        <StatusDot state={status.state} className="mt-1.5 self-start" />
         <div className="min-w-0 flex-1">
           <div className="flex items-baseline gap-2">
             <p className="truncate text-[15px] font-semibold">{hawker.name}</p>
@@ -69,8 +70,12 @@ export function HawkerRow({
             )}
           </div>
           <p className="mt-0.5 line-clamp-2 text-[13px] leading-snug text-secondary">
-            {distance !== null && <span className="tabular font-medium text-primary">{formatDistance(distance)} · </span>}
-            {statusSentence(status, day, today)}
+            <Phrases
+              parts={[
+                ...(distance !== null ? [<span className="tabular font-medium text-primary">{formatDistance(distance)}</span>] : []),
+                ...splitPhrases(statusSentence(status, day, today)),
+              ]}
+            />
           </p>
         </div>
         <FavButton on={favourite} onToggle={onToggleFavourite} label={hawker.name} />
@@ -105,7 +110,9 @@ export function HawkerCard({
             {distance !== null && <span className="tabular text-xs text-secondary">{formatDistance(distance)}</span>}
           </div>
           <p className="truncate text-lg leading-snug font-semibold">{hawker.name}</p>
-          <p className="mt-0.5 line-clamp-2 text-sm text-secondary">{statusSentence(status, day, today)}</p>
+          <p className="mt-0.5 line-clamp-2 text-sm text-secondary">
+            <Phrases parts={splitPhrases(statusSentence(status, day, today))} />
+          </p>
         </button>
         <FavButton on={favourite} onToggle={onToggleFavourite} label={hawker.name} />
       </div>
@@ -216,7 +223,9 @@ export function HawkerDetail({
           </div>
           <h1 className="text-2xl font-bold leading-tight">{hawker.name}</h1>
           {hawker.altName && <p className="mt-0.5 text-sm text-secondary">{hawker.altName}</p>}
-          <p className="mt-2 text-[15px] font-medium">{statusSentence(status, day, today)}</p>
+          <p className="mt-2 text-[15px] font-medium">
+            <Phrases parts={splitPhrases(statusSentence(status, day, today))} />
+          </p>
         </header>
 
         <div className="flex gap-2">

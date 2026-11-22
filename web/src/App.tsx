@@ -1,5 +1,5 @@
-import { Bell, BellRing, CalendarDays, List, LocateFixed, MapPinOff, Map as MapIcon, Navigation, RefreshCw, Search, Star, X } from "lucide-react";
-import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Bell, BellRing, CalendarDays, Focus, List, LocateFixed, MapPinOff, Map as MapIcon, Navigation, RefreshCw, Scan, Search, Star, X } from "lucide-react";
+import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { HawkerCard, HawkerDetail, HawkerRow, type Row } from "./components/hawker";
 import type { MapPoint } from "./components/MapView";
 import { DismissibleSheet } from "./components/DismissibleSheet";
@@ -98,6 +98,7 @@ export function App() {
   const [detailOpen, setDetailOpen] = useState(() => initialHawkerId() !== null);
   const [focusKey, setFocusKey] = useState(() => (initialHawkerId() ? 1 : 0));
   const [meKey, setMeKey] = useState(0);
+  const [fitKey, setFitKey] = useState(0);
   const [panel, setPanel] = useState<Panel>(initialPanel);
   const pushed = useRef(false);
   const wantsFly = useRef(false);
@@ -243,6 +244,12 @@ export function App() {
     }
   }, []);
 
+  // Desktop: the selection is the open detail, so closing it (back, Esc) clears the pin too.
+  // On a phone the pin's card stays up behind the sheet.
+  useEffect(() => {
+    if (desktop && !detailOpen) setSelectedId(null);
+  }, [desktop, detailOpen]);
+
   // Mobile: the map sits behind the detail sheet, so drop back to it centred on this hawker.
   const showOnMap = useCallback(() => {
     haptics.select();
@@ -281,11 +288,11 @@ export function App() {
   }, []);
   /** From a panel to a hawker: the panel's entry becomes the detail's. */
   const openFromPanel = useCallback(
-    (id: string) => {
+    (id: string, fly = true) => {
       window.history.replaceState(null, "", window.location.pathname);
       setPanel(null);
       if (!desktop) setView("map");
-      openDetail(id, true);
+      openDetail(id, fly);
     },
     [desktop, openDetail],
   );
@@ -338,17 +345,30 @@ export function App() {
   const onMapSelect = useCallback(
     (id: string | null) => {
       if (!id) {
+        // Tapping empty map unselects: on desktop that closes the detail in the sidebar
+        // (an open panel stays put), which clears the pin with it.
         if (!desktop) setSelectedId(null);
+        else if (!panel && detailOpen) closeDetail();
         return;
       }
-      if (desktop) openDetail(id, false);
-      else {
+      // Desktop: the sidebar shows an open panel instead of the detail, so close it first.
+      if (desktop) {
+        if (panel) openFromPanel(id, false);
+        else openDetail(id, false);
+      } else {
         haptics.select();
         setSelectedId(id);
       }
     },
-    [desktop, openDetail],
+    [desktop, openDetail, openFromPanel, panel, detailOpen, closeDetail],
   );
+
+  // Frame the picked hawker if there is one, else every pin the filters leave on the map.
+  const fit = () => {
+    haptics.select();
+    if (selected) setFocusKey((k) => k + 1);
+    else setFitKey((k) => k + 1);
+  };
 
   const locate = () => {
     wantsFly.current = true;
@@ -486,6 +506,7 @@ export function App() {
         padding={padding}
         focusKey={focusKey}
         meKey={meKey}
+        fitKey={fitKey}
         />
       </Suspense>
 
@@ -501,6 +522,7 @@ export function App() {
             )}
           </aside>
           <div className="absolute right-[max(1rem,var(--safe-right))] bottom-[max(2rem,calc(var(--safe-bottom)+1rem))] z-10 flex flex-col items-end gap-2">
+            <FitButton onClick={fit} focus={!!selected} />
             <LocateButton onClick={locate} busy={geo.status === "locating"} />
             <MapLegend counts={counts} filter={filter} setFilter={setFilter} />
           </div>
@@ -532,7 +554,8 @@ export function App() {
               // The home indicator only needs ~22px clear; a full inset plus a gap floats the card.
               style={{ paddingBottom: "max(12px, calc(var(--safe-bottom) - 12px))" }}
             >
-              <div className="flex justify-end">
+              <div className="flex flex-col items-end gap-2">
+                <FitButton onClick={fit} focus={!!selected} />
                 <LocateButton onClick={locate} busy={geo.status === "locating"} />
               </div>
               <div className="pointer-events-auto">
@@ -712,7 +735,7 @@ function TopBar({
                     }}
                     className="row flex w-full items-center gap-3 px-3.5 py-2.5 text-left"
                   >
-                    <StatusDot state={r.status.state} size={9} />
+                    <StatusDot state={r.status.state} size={9} className="mt-1.5 self-start" />
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-[15px] font-medium">{r.hawker.name}</span>
                       <span className="block truncate text-[13px] text-secondary">
@@ -809,11 +832,56 @@ function DayPicker({
   onChange: (day: string) => void;
   onReselect?: () => void;
 }) {
-  return monthView ? (
-    // In the calendar a second tap on the picked day does nothing; only the strip opens the list.
-    <MonthCalendar value={value} today={today} countOn={countOn} onChange={onChange} />
-  ) : (
-    <DayStrip counts={counts} value={value} today={today} onChange={onChange} onReselect={onReselect} />
+  // Switching between the strip and the calendar eases the height from one to
+  // the other and fades the new picker in (not on first paint).
+  const box = useRef<HTMLDivElement>(null);
+  const inner = useRef<HTMLDivElement>(null);
+  const lastHeight = useRef(0);
+  const [switched, setSwitched] = useState(false);
+  const shownView = useRef(monthView);
+  useEffect(() => {
+    const n = inner.current;
+    if (!n) return;
+    const ro = new ResizeObserver(() => (lastHeight.current = n.offsetHeight));
+    ro.observe(n);
+    return () => ro.disconnect();
+  }, []);
+  useLayoutEffect(() => {
+    if (shownView.current === monthView) return;
+    shownView.current = monthView;
+    setSwitched(true);
+    const b = box.current;
+    const n = inner.current;
+    if (!b || !n || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const from = lastHeight.current;
+    const to = n.offsetHeight;
+    if (!from || from === to) return;
+    b.style.transition = "none";
+    b.style.height = `${from}px`;
+    void b.offsetHeight;
+    b.style.transition = `height 300ms cubic-bezier(0.32, 0.72, 0, 1)`;
+    b.style.height = `${to}px`;
+    const done = () => {
+      b.style.height = "";
+      b.style.transition = "";
+    };
+    const t = setTimeout(done, 320);
+    return () => clearTimeout(t);
+  }, [monthView]);
+
+  return (
+    <div ref={box} className="overflow-hidden">
+      <div ref={inner}>
+        <div key={monthView ? "month" : "strip"} className={switched ? "animate-picker-in" : undefined}>
+          {monthView ? (
+            // In the calendar a second tap on the picked day does nothing; only the strip opens the list.
+            <MonthCalendar value={value} today={today} countOn={countOn} onChange={onChange} />
+          ) : (
+            <DayStrip counts={counts} value={value} today={today} onChange={onChange} onReselect={onReselect} />
+          )}
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -956,44 +1024,6 @@ function ListPanel(props: {
   onAlerts: () => void;
 }) {
 
-  // Scrolling down the list folds the day strip away; scrolling back up a bit (or
-  // reaching the top) brings it back. The filters stay put either way.
-  const [compact, setCompact] = useState(false);
-  const scroll = useRef({ y: 0, up: 0, quietUntil: 0 });
-  const fold = (next: boolean) => {
-    if (next === compact) return;
-    // Folding resizes the list, which can clamp scrollTop near the bottom; ignore
-    // the scroll events that causes until the transition is over.
-    scroll.current.quietUntil = performance.now() + 350;
-    setCompact(next);
-  };
-  const onListScroll = (e: React.UIEvent<HTMLDivElement>) => {
-    const s = scroll.current;
-    const n = e.currentTarget;
-    const y = n.scrollTop;
-    const dy = y - s.y;
-    // Folding makes the list taller, so at the very bottom the browser pulls
-    // scrollTop up to fit. That lands exactly on the bottom edge; a real
-    // upward scroll leaves it. Don't read the clamp as the user scrolling up.
-    const atBottom = y + n.clientHeight >= n.scrollHeight - 2;
-    s.y = y;
-    if (y <= 8) {
-      s.up = 0;
-      fold(false);
-      return;
-    }
-    if (performance.now() < s.quietUntil) return;
-    if (dy > 0) {
-      s.up = 0;
-      if (y > 40) fold(true);
-    } else if (atBottom) {
-      s.up = 0;
-    } else {
-      s.up -= dy;
-      if (s.up > 80) fold(false);
-    }
-  };
-
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="flex flex-col gap-3 px-4 pt-4 pb-3">
@@ -1010,24 +1040,14 @@ function ListPanel(props: {
         {props.banner && <BannerView text={props.banner.text} tone={props.banner.tone} onDismiss={props.banner.onDismiss} />}
         {props.desktop && <SearchField query={props.query} setQuery={props.setQuery} flat />}
         {props.desktop && (
-        <div
-          aria-hidden={compact}
-          inert={compact}
-          className={`grid transition-[grid-template-rows,opacity,margin] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none ${
-            compact ? "-mb-3 grid-rows-[0fr] opacity-0" : "grid-rows-[1fr] opacity-100"
-          }`}
-        >
-          <div className="min-h-0 overflow-hidden">
-            <DayPicker
-              monthView={props.monthView}
-              counts={props.dayCounts}
-              countOn={props.countOn}
-              value={props.day}
-              today={props.today}
-              onChange={props.setDay}
-            />
-          </div>
-        </div>
+          <DayPicker
+            monthView={props.monthView}
+            counts={props.dayCounts}
+            countOn={props.countOn}
+            value={props.day}
+            today={props.today}
+            onChange={props.setDay}
+          />
         )}
         <SummaryChips
           counts={props.counts}
@@ -1048,7 +1068,7 @@ function ListPanel(props: {
         <SortControl value={props.sort} onChange={props.setSort} locating={props.locating} />
       </div>
 
-      <div onScroll={onListScroll} className="min-h-0 flex-1 overflow-y-auto overscroll-contain pb-[calc(var(--safe-bottom)+16px)]">
+      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain pb-[calc(var(--safe-bottom)+16px)]">
         {props.loading && <ListSkeleton />}
         {props.error && (
           <div className="flex flex-col items-center gap-3 px-6 py-12 text-center">
@@ -1168,6 +1188,21 @@ function AlertsButton({ on, onClick, glass }: { on: boolean; onClick: () => void
   );
 }
 
+function FitButton({ onClick, focus }: { onClick: () => void; focus: boolean }) {
+  const label = focus ? "Zoom to this hawker" : "Show every hawker";
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={label}
+      title={label}
+      className="glass pressable pointer-events-auto grid size-11 place-items-center rounded-full"
+    >
+      {focus ? <Focus size={18} /> : <Scan size={18} />}
+    </button>
+  );
+}
+
 function LocateButton({ onClick, busy }: { onClick: () => void; busy: boolean }) {
   return (
     <button
@@ -1204,7 +1239,7 @@ function MapLegend({
           type="button"
           onClick={() => setFilter(filter === i.filter ? "all" : i.filter)}
           aria-pressed={filter === i.filter}
-          className="row flex items-center gap-2 rounded-lg px-2 py-1"
+          className="row flex items-center gap-2.5 rounded-lg px-2.5 py-1"
           style={{ opacity: filter === "all" || filter === i.filter ? 1 : 0.45 }}
         >
           <StatusDot state={i.state} size={9} />

@@ -343,6 +343,16 @@ body {
 .animate-month-prev {
   animation: month-from-prev 280ms cubic-bezier(0.32, 0.72, 0, 1);
 }
+/* Strip <-> month calendar: the new picker fades in as the box eases to its height. */
+@keyframes picker-in {
+  from {
+    transform: translateY(-6px);
+    opacity: 0;
+  }
+}
+.animate-picker-in {
+  animation: picker-in 300ms cubic-bezier(0.32, 0.72, 0, 1);
+}
 @keyframes pulse-ring {
   0% {
     transform: scale(0.6);
@@ -358,7 +368,8 @@ body {
   .animate-sheet-in,
   .animate-fade-in,
   .animate-month-next,
-  .animate-month-prev {
+  .animate-month-prev,
+  .animate-picker-in {
     animation: none;
   }
 }

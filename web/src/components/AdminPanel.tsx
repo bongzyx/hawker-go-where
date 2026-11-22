@@ -348,7 +348,7 @@ function Overview({
               {popular.map(([id, n]) => {
                 const h = byId.get(id);
                 return (
-                  <li key={id} className="flex items-center gap-2.5 py-2 first:pt-0 last:pb-0">
+                  <li key={id} className="flex items-center gap-3 py-2 pl-1 first:pt-0 last:pb-0">
                     {h ? <StatusDot state={statusOn(h, today).state} size={8} /> : <span className="size-2" />}
                     <span className="min-w-0 flex-1 truncate text-[14px]">{h?.name ?? id}</span>
                     <span className="tabular text-[13px] font-semibold">{n}</span>
@@ -579,14 +579,14 @@ function PersonSheet({
             {draft.favourites.map((id) => {
               const h = byId.get(id);
               return (
-                <li key={id} className="flex items-center gap-2.5 py-1">
+                <li key={id} className="flex items-center gap-3 py-1 pl-1">
                   {h ? <StatusDot state={statusOn(h, today).state} size={8} /> : <span className="size-2" />}
                   <span className="min-w-0 flex-1 truncate text-[14px]">{h?.name ?? `${id} (no longer listed)`}</span>
                   <button
                     type="button"
                     onClick={() => setDraft({ ...draft, favourites: draft.favourites.filter((x) => x !== id) })}
                     aria-label={`Remove ${h?.name ?? id}`}
-                    className="pressable grid size-8 place-items-center rounded-full text-secondary"
+                    className="pressable grid size-8 place-items-center rounded-full text-secondary hover:bg-(--state-press) hover:text-primary"
                   >
                     <X size={15} />
                   </button>

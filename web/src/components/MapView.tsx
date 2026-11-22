@@ -45,6 +45,8 @@ type Props = {
   focusKey: number;
   /** Bumped to fly to the user's location. */
   meKey: number;
+  /** Bumped to frame every pin on the map. */
+  fitKey: number;
 };
 
 // Free, keyless vector tiles (OpenMapTiles schema). Swap for self-hosted
@@ -237,7 +239,7 @@ function pointFeature(p: LatLng): Feature {
   return { type: "Feature", geometry: { type: "Point", coordinates: [p.lng, p.lat] }, properties: {} };
 }
 
-export function MapView({ points, selectedId, onSelect, me, dark, padding, focusKey, meKey }: Props) {
+export function MapView({ points, selectedId, onSelect, me, dark, padding, focusKey, meKey, fitKey }: Props) {
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MlMap | null>(null);
   const ready = useRef(false);
@@ -383,6 +385,21 @@ export function MapView({ points, selectedId, onSelect, me, dark, padding, focus
     map.easeTo({ center: [target.lng, target.lat], zoom: Math.max(map.getZoom(), 14.5), padding, duration: 700 });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [focusKey]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!fitKey || !map || !points.length) return;
+    let [w, s, e, n] = [Infinity, Infinity, -Infinity, -Infinity];
+    for (const p of points) {
+      w = Math.min(w, p.lng);
+      e = Math.max(e, p.lng);
+      s = Math.min(s, p.lat);
+      n = Math.max(n, p.lat);
+    }
+    // On top of the map's own padding (the sidebar, the bottom card); one pin stops at street level.
+    map.fitBounds([[w, s], [e, n]], { padding: 40, maxZoom: 15, duration: 700 });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [fitKey]);
 
   useEffect(() => {
     if (!meKey || !me) return;

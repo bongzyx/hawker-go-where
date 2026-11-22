@@ -1,5 +1,5 @@
 import { AlertTriangle, ArrowLeft, Info, Loader2, X } from "lucide-react";
-import { useEffect, useRef, type ReactNode } from "react";
+import { Fragment, useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import type { BannerTone } from "../../shared/settings";
 import { bindBackButton, haptics } from "../lib/telegram";
@@ -9,6 +9,61 @@ import { bindBackButton, haptics } from "../lib/telegram";
  * ui.tsx and drawn with this app's graphite tokens: ink accent, sunken wells,
  * pill buttons, frosted glass for anything floating.
  */
+
+/**
+ * A "·"-separated line that wraps only between its parts, so a date like
+ * "Tue 1 Jan 2030" moves down whole instead of splitting. A part wider than the
+ * line still wraps inside itself. Each "·" rides at the end of the part before
+ * it and is hidden when the next part starts a new line, so no line ends on a
+ * stray dot. (Hidden, not removed: it keeps its width, so the wrap can't flip back.)
+ */
+export function Phrases({ parts }: { parts: ReactNode[] }) {
+  const box = useRef<HTMLSpanElement>(null);
+  const tidy = useRef(() => {});
+  tidy.current = () => {
+    const items = box.current?.querySelectorAll<HTMLElement>(":scope > [data-part]");
+    if (!items) return;
+    items.forEach((item, i) => {
+      const sep = item.querySelector<HTMLElement>(":scope > [data-sep]");
+      const next = items[i + 1];
+      if (!sep || !next) return;
+      // A part that wraps inside itself is taller than a line; the next part then
+      // sits beside its last line, still above its bottom edge.
+      const wrapped = next.getBoundingClientRect().top >= item.getBoundingClientRect().bottom - 1;
+      sep.style.visibility = wrapped ? "hidden" : "";
+    });
+  };
+  useLayoutEffect(() => tidy.current());
+  useEffect(() => {
+    // The block around the line: an inline box never reports a resize.
+    const host = box.current?.parentElement;
+    if (!host) return;
+    const ro = new ResizeObserver(() => tidy.current());
+    ro.observe(host);
+    // The web font changes the widths without resizing the block.
+    document.fonts?.ready.then(() => tidy.current());
+    return () => ro.disconnect();
+  }, []);
+  return (
+    <span ref={box}>
+      {parts.map((p, i) => {
+        const more = i < parts.length - 1;
+        return (
+          <Fragment key={i}>
+            <span data-part className="inline-block max-w-full">
+              {p}
+              {more && <span data-sep>{"\u00a0·"}</span>}
+            </span>
+            {more && " "}
+          </Fragment>
+        );
+      })}
+    </span>
+  );
+}
+
+/** A status sentence ("Closed for cleaning · back Tue 24 Nov") as wrap-friendly parts. */
+export const splitPhrases = (text: string) => text.split(" · ");
 
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <section className={`rounded-2xl bg-elevated p-4 ${className}`}>{children}</section>;
