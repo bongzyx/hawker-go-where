@@ -1,3 +1,4 @@
+import { PRIVATE_HAWKERS } from "./private-hawkers";
 import type { Closure, Hawker, HawkersPayload } from "./types";
 
 /** The raw record shape written by check_for_updates.py (CSV columns from data.gov.sg). */
@@ -123,7 +124,16 @@ export function normalize(raw: RawPayload, fetchedAt = new Date()): HawkersPaylo
       isNew: /new/i.test(record.status ?? ""),
       googleMapsUrl: toUrl(record.google_3d_view),
       closures: closuresOf(record),
+      source: "nea",
+      operator: null,
+      links: [],
+      photoCredit: null,
     });
+  }
+
+  // Privately run centres aren't in NEA's dataset; skip any NEA later adds under the same name.
+  for (const extra of PRIVATE_HAWKERS) {
+    if (!seen.has(extra.id)) hawkers.push(extra);
   }
 
   hawkers.sort((a, b) => a.name.localeCompare(b.name));

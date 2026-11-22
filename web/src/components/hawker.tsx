@@ -1,6 +1,6 @@
-import { ArrowLeft, BellRing, ChevronRight, Map as MapIcon, MapPin, Navigation, PersonStanding, ShoppingBasket, Share2, Soup, Star } from "lucide-react";
+import { ArrowLeft, BellRing, BookOpen, ChevronRight, ExternalLink, Globe, Map as MapIcon, MapPin, Navigation, PersonStanding, ShoppingBasket, Share2, Soup, Star } from "lucide-react";
 import { useState } from "react";
-import type { Hawker } from "../../shared/types";
+import type { Hawker, HawkerLink } from "../../shared/types";
 import { formatRange, relativeDays } from "../lib/dates";
 import { formatDistance } from "../lib/hooks";
 import { closureLabel, closureLength, statusSentence, type HawkerStatus } from "../lib/status";
@@ -212,6 +212,15 @@ export function HawkerDetail({
         ) : (
           <div className="h-16" />
         )}
+        {hawker.photoUrl && photoOk && hawker.photoCredit && (
+          <button
+            type="button"
+            onClick={() => openExternal(hawker.photoCredit!.url)}
+            className="absolute right-2 bottom-2 rounded-full bg-black/45 px-2 py-0.5 text-[10px] text-white/90"
+          >
+            {hawker.photoCredit.text}
+          </button>
+        )}
       </div>
 
       <div className="flex flex-col gap-5 px-4 pt-4 pb-[calc(var(--safe-bottom)+1.5rem)]">
@@ -219,6 +228,7 @@ export function HawkerDetail({
           <div className="mb-2 flex items-center gap-2">
             <StatusPill state={status.state} />
             {hawker.isNew && <span className="text-[11px] font-semibold uppercase text-secondary">New centre</span>}
+            {status.unlisted && <span className="text-[11px] font-semibold uppercase text-secondary">Privately run</span>}
             {distance !== null && <span className="tabular ml-auto text-xs text-secondary">{formatDistance(distance)} away</span>}
           </div>
           <h1 className="text-2xl font-bold leading-tight">{hawker.name}</h1>
@@ -265,55 +275,61 @@ export function HawkerDetail({
           </button>
         )}
 
-        <section className="rounded-2xl bg-elevated p-4">
-          <div className="mb-2 flex items-baseline justify-between">
-            <h2 className="text-sm font-semibold">{day.slice(0, 4)} at a glance</h2>
-            <span className="flex items-center gap-3 text-[11px] text-secondary">
-              <Legend colour="var(--status-closed)" label="Cleaning" />
-              <Legend colour="var(--status-works)" label="Works" />
-            </span>
-          </div>
-          <YearTimeline closures={hawker.closures} today={today} day={day} />
-          <ul className="mt-3 flex flex-col divide-y divide-line">
-            {dated.map((c, i) => {
-              const done = c.end! < today;
-              const now = c.start! <= today && today <= c.end!;
-              return (
-                <li key={i} className="flex items-start gap-3 py-2.5 last:pb-0" style={{ opacity: done ? 0.55 : 1 }}>
-                  <span
-                    className="mt-1.5 size-2 shrink-0 rounded-sm"
-                    style={{ background: c.kind === "works" ? "var(--status-works)" : "var(--status-closed)" }}
-                  />
-                  <div className="min-w-0 flex-1">
-                    <p className="text-sm font-medium">{formatRange(c.start!, c.end!, year)}</p>
-                    <p className="text-xs text-secondary">
-                      {closureLabel(c)} · {closureLength(c)} day{closureLength(c) > 1 ? "s" : ""}
-                    </p>
-                    {c.remarks && <p className="mt-1 text-xs text-secondary">{c.remarks}</p>}
+        {status.unlisted ? (
+          <OwnChannels hawker={hawker} />
+        ) : (
+          <section className="rounded-2xl bg-elevated p-4">
+            <div className="mb-2 flex items-baseline justify-between">
+              <h2 className="text-sm font-semibold">{day.slice(0, 4)} at a glance</h2>
+              <span className="flex items-center gap-3 text-[11px] text-secondary">
+                <Legend colour="var(--status-closed)" label="Cleaning" />
+                <Legend colour="var(--status-works)" label="Works" />
+              </span>
+            </div>
+            <YearTimeline closures={hawker.closures} today={today} day={day} />
+            <ul className="mt-3 flex flex-col divide-y divide-line">
+              {dated.map((c, i) => {
+                const done = c.end! < today;
+                const now = c.start! <= today && today <= c.end!;
+                return (
+                  <li key={i} className="flex items-start gap-3 py-2.5 last:pb-0" style={{ opacity: done ? 0.55 : 1 }}>
+                    <span
+                      className="mt-1.5 size-2 shrink-0 rounded-sm"
+                      style={{ background: c.kind === "works" ? "var(--status-works)" : "var(--status-closed)" }}
+                    />
+                    <div className="min-w-0 flex-1">
+                      <p className="text-sm font-medium">{formatRange(c.start!, c.end!, year)}</p>
+                      <p className="text-xs text-secondary">
+                        {closureLabel(c)} · {closureLength(c)} day{closureLength(c) > 1 ? "s" : ""}
+                      </p>
+                      {c.remarks && <p className="mt-1 text-xs text-secondary">{c.remarks}</p>}
+                    </div>
+                    <span className="shrink-0 text-xs font-medium text-secondary">
+                      {now ? "Now" : done ? "Done" : capitalise(relativeDays(today, c.start!))}
+                    </span>
+                  </li>
+                );
+              })}
+              {tbc.map((c, i) => (
+                <li key={`tbc-${i}`} className="flex items-start gap-3 py-2.5 text-secondary last:pb-0">
+                  <span className="mt-1.5 size-2 shrink-0 rounded-sm border border-current" />
+                  <div className="flex-1">
+                    <p className="text-sm">{closureLabel(c)}: dates TBC</p>
+                    {c.remarks && <p className="mt-1 text-xs">{c.remarks}</p>}
                   </div>
-                  <span className="shrink-0 text-xs font-medium text-secondary">
-                    {now ? "Now" : done ? "Done" : capitalise(relativeDays(today, c.start!))}
-                  </span>
                 </li>
-              );
-            })}
-            {tbc.map((c, i) => (
-              <li key={`tbc-${i}`} className="flex items-start gap-3 py-2.5 text-secondary last:pb-0">
-                <span className="mt-1.5 size-2 shrink-0 rounded-sm border border-current" />
-                <div className="flex-1">
-                  <p className="text-sm">{closureLabel(c)}: dates TBC</p>
-                  {c.remarks && <p className="mt-1 text-xs">{c.remarks}</p>}
-                </div>
-              </li>
-            ))}
-            {!dated.length && !tbc.length && <li className="pt-2.5 text-sm text-secondary">No closures scheduled.</li>}
-          </ul>
-        </section>
+              ))}
+              {!dated.length && !tbc.length && <li className="pt-2.5 text-sm text-secondary">No closures scheduled.</li>}
+            </ul>
+          </section>
+        )}
 
-        <section className="grid grid-cols-2 gap-2">
-          <Stat icon={<Soup size={18} />} value={hawker.foodStalls} label="Food stalls" />
-          <Stat icon={<ShoppingBasket size={18} />} value={hawker.marketStalls} label="Market stalls" />
-        </section>
+        {hawker.source === "nea" && (
+          <section className="grid grid-cols-2 gap-2">
+            <Stat icon={<Soup size={18} />} value={hawker.foodStalls} label="Food stalls" />
+            <Stat icon={<ShoppingBasket size={18} />} value={hawker.marketStalls} label="Market stalls" />
+          </section>
+        )}
 
         <section className="flex flex-col gap-3" aria-label="Location">
           <p className="flex items-start gap-2 text-sm">
@@ -339,6 +355,41 @@ export function HawkerDetail({
         {hawker.description && <p className="text-sm leading-normal text-secondary">{hawker.description}</p>}
       </div>
     </article>
+  );
+}
+
+const LINK_LABEL: Record<HawkerLink["kind"], string> = {
+  website: "Website",
+  facebook: "Facebook",
+  instagram: "Instagram",
+  wikipedia: "Wikipedia",
+};
+
+/** In place of the closure timeline: who runs it, and where it posts its own notices. */
+function OwnChannels({ hawker }: { hawker: Hawker }) {
+  return (
+    <section className="rounded-2xl bg-elevated p-4">
+      <h2 className="text-sm font-semibold">Closure dates</h2>
+      <p className="mt-1 text-sm leading-normal text-secondary">
+        {hawker.operator ? `Run by ${hawker.operator}, not NEA` : "Not run by NEA"}, so its closures aren't on NEA's schedule.
+        {hawker.links.some((l) => l.kind !== "wikipedia") ? " Check its own channels for notices." : " No official channel posts its notices."}
+      </p>
+      {hawker.links.length > 0 && (
+        <div className="mt-3 flex flex-wrap gap-2">
+          {hawker.links.map((link) => (
+            <button
+              key={link.url}
+              type="button"
+              onClick={() => openExternal(link.url)}
+              className="pressable flex h-9 items-center gap-1.5 rounded-full bg-sunken px-3.5 text-sm font-semibold"
+            >
+              {link.kind === "website" ? <Globe size={15} /> : link.kind === "wikipedia" ? <BookOpen size={15} /> : <ExternalLink size={15} />}
+              {LINK_LABEL[link.kind]}
+            </button>
+          ))}
+        </div>
+      )}
+    </section>
   );
 }
 

@@ -35,7 +35,22 @@ export type Hawker = {
   isNew: boolean;
   googleMapsUrl: string | null;
   closures: Closure[];
+  /**
+   * "nea": on NEA's list (run by NEA, a town council or an SEHC operator), with closure dates.
+   * "private": run outside NEA (e.g. Lau Pa Sat). No closure dates are published for these.
+   */
+  source: HawkerSource;
+  /** Who runs a private centre, e.g. "Kopitiam (FairPrice Group)". Null for NEA centres. */
+  operator: string | null;
+  /** The centre's own website and socials. Empty for NEA centres. */
+  links: HawkerLink[];
+  /** Attribution for photos that need it (Wikimedia Commons). */
+  photoCredit: { text: string; url: string } | null;
 };
+
+export type HawkerSource = "nea" | "private";
+
+export type HawkerLink = { kind: "website" | "facebook" | "instagram" | "wikipedia"; url: string };
 
 export type HawkersPayload = {
   version: 1;

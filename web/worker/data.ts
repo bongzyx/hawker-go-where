@@ -14,7 +14,7 @@ export type DataEnv = { DATA_URL: string; GITHUB_TOKEN?: string; CACHE_TTL_SECON
 /** Stale copies are usable for this long after they stop being fresh. */
 const MAX_STALE_SECONDS = 24 * 60 * 60;
 /** Bump when the normalised shape changes so old cache entries are ignored. */
-const CACHE_KEY = "https://hawker-go-where.internal/cache/hawkers/v1";
+const CACHE_KEY = "https://hawker-go-where.internal/cache/hawkers/v2";
 
 export type Cached = { payload: HawkersPayload; body: string; etag: string; storedAt: number };
 

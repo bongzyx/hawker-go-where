@@ -45,6 +45,8 @@ How it fits together:
 
 Normalisation turns `d/m/yyyy` dates into ISO dates and `TBC`/`NA`/`nil` into `null` or `tbc: true`. It splits names like `Upper Cross Street Blk 531A (Hong Lim Food Centre and Market)` into a common name and a location name, upgrades photo URLs to https, and gives each hawker a stable slug ID.
 
+A few privately run hawker centres (Lau Pa Sat, Seah Im, Timbre+) aren't in NEA's dataset. They live in `shared/private-hawkers.ts`, are added during normalisation with `source: "private"`, and link to their own website and socials instead of showing closure dates. Their photos are in `public/hawkers/`.
+
 Caching works in three layers: isolate memory, then the Cache API, then GitHub. A copy is fresh for `CACHE_TTL_SECONDS` (900 by default). After that, a stale copy is served for up to a day while a refresh runs in the background. If GitHub is down, the last good copy is still served.
 
 ## Develop

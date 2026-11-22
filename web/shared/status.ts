@@ -37,6 +37,8 @@ export type HawkerStatus = {
   daysUntilNext: number | null;
   /** Some slots this year are still "TBC" at source. */
   hasTbc: boolean;
+  /** Privately run: nobody publishes its closures, so "open" only means "nothing we know of". */
+  unlisted: boolean;
 };
 
 const dated = (c: Closure): c is Closure & { start: string; end: string } => !!c.start && !!c.end;
@@ -60,6 +62,7 @@ export function statusOn(hawker: Hawker, day: string): HawkerStatus {
   const next = upcoming[0] ?? null;
   const daysUntilNext = next ? daysBetween(day, next.start) : null;
   const hasTbc = hawker.closures.some((c) => c.tbc);
+  const unlisted = hawker.source === "private";
 
   if (active.length) {
     // Back-to-back windows (e.g. two blocks cleaned on consecutive days) count as one stretch.
@@ -76,6 +79,7 @@ export function statusOn(hawker: Hawker, day: string): HawkerStatus {
       next: upcoming.find((c) => c.start > addDays(end, 1)) ?? null,
       daysUntilNext,
       hasTbc,
+      unlisted,
     };
   }
 
@@ -86,6 +90,7 @@ export function statusOn(hawker: Hawker, day: string): HawkerStatus {
     next,
     daysUntilNext,
     hasTbc,
+    unlisted,
   };
 }
 
@@ -119,6 +124,7 @@ export function statusSentence(status: HawkerStatus, day: string, today: string)
       : `Next ${label.toLowerCase()} ${range}`;
   }
 
+  if (status.unlisted) return "Privately run · closures not published";
   return status.hasTbc ? "Next cleaning dates TBC" : "No upcoming closures";
 }
 
