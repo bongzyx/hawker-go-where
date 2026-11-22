@@ -12,7 +12,7 @@ type Insets = { top: number; bottom: number; left: number; right: number };
 
 type TgWebApp = {
   initData: string;
-  initDataUnsafe: { start_param?: string; user?: { id: number; first_name?: string } };
+  initDataUnsafe: { start_param?: string; user?: { id: number; first_name?: string; allows_write_to_pm?: boolean } };
   version: string;
   platform: string;
   colorScheme: "light" | "dark";
@@ -31,6 +31,8 @@ type TgWebApp = {
   setBottomBarColor?(color: string): void;
   openLink(url: string, options?: { try_instant_view?: boolean }): void;
   openTelegramLink(url: string): void;
+  requestWriteAccess?(cb: (granted: boolean) => void): void;
+  showConfirm?(message: string, cb: (ok: boolean) => void): void;
   onEvent(event: EventName, cb: () => void): void;
   offEvent(event: EventName, cb: () => void): void;
   BackButton: { show(): void; hide(): void; onClick(cb: () => void): void; offClick(cb: () => void): void };
@@ -61,6 +63,30 @@ const at = (version: string) => !!webApp()?.isVersionAtLeast(version);
 
 export function isTelegram(): boolean {
   return webApp() !== null;
+}
+
+/** Signed launch data, sent to the Worker as `Authorization: tma …`. */
+export function initData(): string | null {
+  return webApp()?.initData || null;
+}
+
+/**
+ * Ask the user to let the bot message them (Bot API 6.9+). Resolves true when it
+ * already may. Outside Telegram, sign-in with request-access covers this.
+ */
+export function requestWriteAccess(): Promise<boolean> {
+  const app = webApp();
+  if (!app) return Promise.resolve(true);
+  if (app.initDataUnsafe.user?.allows_write_to_pm) return Promise.resolve(true);
+  if (!at("6.9") || !app.requestWriteAccess) return Promise.resolve(true);
+  return new Promise((resolve) => app.requestWriteAccess!((granted) => resolve(granted)));
+}
+
+/** Native confirm inside Telegram (window.confirm is blocked there), the browser's elsewhere. */
+export function confirmAction(message: string): Promise<boolean> {
+  const app = webApp();
+  if (app && at("6.2") && app.showConfirm) return new Promise((resolve) => app.showConfirm!(message, resolve));
+  return Promise.resolve(window.confirm(message));
 }
 
 export function startParam(): string | null {

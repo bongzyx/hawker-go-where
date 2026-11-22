@@ -80,8 +80,8 @@ export function useMediaQuery(query: string): boolean {
 
 /**
  * Favourites. Local first; inside Telegram also mirrored to CloudStorage so
- * they follow the user across devices, and so a future notifications backend
- * can be seeded from the same list.
+ * they follow the user across devices. Once Telegram alerts are on, the list
+ * is also the alerts watch list (see lib/account.ts).
  */
 export function useFavourites() {
   const [ids, setIds] = useState<string[]>(() => readLocal<string[]>(FAV_KEY) ?? []);
@@ -112,7 +112,17 @@ export function useFavourites() {
     });
   }, []);
 
-  return { ids, has: (id: string) => ids.includes(id), toggle };
+  /** Swap in a whole list (e.g. merged with the alerts watch list from the server). */
+  const replace = useCallback((next: string[]) => {
+    setIds((current) => {
+      if (current.length === next.length && current.every((id, i) => id === next[i])) return current;
+      writeLocal(FAV_KEY, next);
+      if (cloud.available()) cloud.set("favourites", JSON.stringify(next));
+      return next;
+    });
+  }, []);
+
+  return { ids, has: (id: string) => ids.includes(id), toggle, replace };
 }
 
 export type LatLng = { lat: number; lng: number };

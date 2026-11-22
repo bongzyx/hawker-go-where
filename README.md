@@ -42,6 +42,7 @@ Annoyed that a hawker centre is closed for whatever reason? Not sure where to ea
 - `/closedtomorrow` - get all hawkers closed tomorrow
 - `/closedthisweek` - get all hawkers closed this week
 - `/search` - search for any hawker
+- `/alerts` - get a Telegram message at 8am on days your favourite hawkers are closed
 
 
 ## Usage
@@ -81,7 +82,7 @@ To run your own local copy of the bot or for reference if I want to deploy on a 
 
 ## Web app / Telegram Mini App
 
-[`web/`](web/README.md) has a map and list view of closures, which also runs as a Telegram Mini App. It's a single Cloudflare Worker that serves an API over `data/latest_data.json` alongside the React frontend.
+[`web/`](web/README.md) has a map and list view of closures, which also runs as a Telegram Mini App. It's a single Cloudflare Worker that serves an API over `data/latest_data.json` alongside the React frontend. The same Worker sends **favourite-hawker alerts** through the bot (subscribers live in Cloudflare D1); `/alerts` in the bot opens them.
 
 ## Architecture
 

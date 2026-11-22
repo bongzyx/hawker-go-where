@@ -9,6 +9,8 @@
     "preview": "npm run build && vite preview",
     "deploy": "npm run build && wrangler deploy",
     "typecheck": "tsc -b",
+    "db:migrate:local": "wrangler d1 migrations apply hawker-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply hawker-db --remote",
     "cf-typegen": "wrangler types worker/worker-configuration.d.ts"
   },
   "dependencies": {

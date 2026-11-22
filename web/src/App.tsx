@@ -1,10 +1,16 @@
-import { CalendarDays, List, LocateFixed, MapPinOff, Map as MapIcon, Navigation, RefreshCw, Search, Star, X } from "lucide-react";
+import { Bell, BellRing, CalendarDays, List, LocateFixed, MapPinOff, Map as MapIcon, Navigation, RefreshCw, Search, Star, X } from "lucide-react";
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { HawkerCard, HawkerDetail, HawkerRow, type Row } from "./components/hawker";
 import type { MapPoint } from "./components/MapView";
 import { DismissibleSheet } from "./components/DismissibleSheet";
 import { ScrollRow } from "./components/ScrollRow";
 import { Swipeable } from "./components/Swipeable";
+import { AlertsPanel } from "./components/AlertsPanel";
+import { BannerView } from "./components/ui";
+import { useAccount, useFavouriteSync } from "./lib/account";
+
+// Admin is rarely opened; keep it out of the main bundle.
+const AdminPanel = lazy(() => import("./components/AdminPanel").then((m) => ({ default: m.AdminPanel })));
 
 // MapLibre is ~1 MB; the list and summary should not wait for it.
 const MapView = lazy(() => import("./components/MapView").then((m) => ({ default: m.MapView })));
@@ -16,6 +22,7 @@ import { STATE_LABEL, STATE_ORDER, statusOn, statusSentence, type State } from "
 import { bindBackButton, haptics, isTelegram, startParam } from "./lib/telegram";
 
 type Filter = "all" | "closed" | "soon" | "open" | "favourites";
+type Panel = "alerts" | "admin" | null;
 type Sort = "status" | "nearest" | "name";
 
 const STRIP_DAYS = 21;
@@ -26,6 +33,17 @@ function initialHawkerId(): string | null {
   const param = startParam();
   return param?.startsWith("h_") ? param.slice(2) : null;
 }
+
+/** ?alerts=1, ?admin=<section>, or Telegram's startapp=alerts / admin. */
+function initialPanel(): Panel {
+  const search = new URLSearchParams(window.location.search);
+  if (search.has("admin")) return "admin";
+  if (search.has("alerts")) return "alerts";
+  const param = startParam();
+  return param === "alerts" || param === "admin" ? param : null;
+}
+
+const BANNER_KEY = "hgw.banner.dismissed";
 
 function matches(row: Row, q: string): boolean {
   if (!q) return true;
@@ -66,6 +84,10 @@ export function App() {
   const desktop = useMediaQuery("(min-width: 900px)");
   const favs = useFavourites();
   const geo = useGeolocation();
+  const account = useAccount();
+  const sync = useFavouriteSync(account, favs);
+  const subscriber = account.me?.subscriber ?? null;
+  const alertsOn = !!subscriber?.enabled && !subscriber.blocked;
 
   const [day, setDay] = useState(today);
   const [query, setQuery] = useState("");
@@ -76,6 +98,7 @@ export function App() {
   const [detailOpen, setDetailOpen] = useState(() => initialHawkerId() !== null);
   const [focusKey, setFocusKey] = useState(() => (initialHawkerId() ? 1 : 0));
   const [meKey, setMeKey] = useState(0);
+  const [panel, setPanel] = useState<Panel>(initialPanel);
   const pushed = useRef(false);
   const wantsFly = useRef(false);
 
@@ -231,26 +254,86 @@ export function App() {
   useEffect(() => {
     const onPop = (e: PopStateEvent) => {
       pushed.current = false;
-      const id = (e.state as { detail?: string } | null)?.detail;
+      const state = e.state as { detail?: string; panel?: Panel } | null;
+      const id = state?.detail;
       setDetailOpen(!!id);
       if (id) setSelectedId(id);
+      setPanel(state?.panel ?? null);
     };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
   }, []);
 
+  // Alerts and admin panels get their own history entry, so the back gesture closes them.
+  const openPanel = useCallback((next: Exclude<Panel, null>) => {
+    haptics.select();
+    setPanel(next);
+    const url = next === "admin" ? "?admin=overview" : "?alerts=1";
+    if ((window.history.state as { panel?: Panel } | null)?.panel) window.history.replaceState({ panel: next }, "", url);
+    else window.history.pushState({ panel: next }, "", url);
+  }, []);
+  const closePanel = useCallback(() => {
+    if ((window.history.state as { panel?: Panel } | null)?.panel) window.history.back();
+    else {
+      window.history.replaceState(null, "", window.location.pathname);
+      setPanel(null);
+    }
+  }, []);
+  /** From a panel to a hawker: the panel's entry becomes the detail's. */
+  const openFromPanel = useCallback(
+    (id: string) => {
+      window.history.replaceState(null, "", window.location.pathname);
+      setPanel(null);
+      if (!desktop) setView("map");
+      openDetail(id, true);
+    },
+    [desktop, openDetail],
+  );
+
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && detailOpen && closeDetail();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      if (panel) closePanel();
+      else if (detailOpen) closeDetail();
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [detailOpen, closeDetail]);
+  }, [detailOpen, closeDetail, panel, closePanel]);
 
-  // Telegram's native back button: detail → list/map, list → map.
+  // Telegram's native back button: admin → alerts, panel → app, detail → list/map, list → map.
   const listOpen = !desktop && view === "list";
   useEffect(
-    () => bindBackButton(detailOpen || listOpen, () => (detailOpen ? closeDetail() : setView("map"))),
-    [detailOpen, listOpen, closeDetail],
+    () =>
+      bindBackButton(!!panel || detailOpen || listOpen, () =>
+        panel === "admin" ? openPanel("alerts") : panel ? closePanel() : detailOpen ? closeDetail() : setView("map"),
+      ),
+    [panel, detailOpen, listOpen, closeDetail, closePanel, openPanel],
   );
+
+  // The admin's banner, until this person dismisses that exact text.
+  const [dismissedBanner, setDismissedBanner] = useState(() => {
+    try {
+      return localStorage.getItem(BANNER_KEY);
+    } catch {
+      return null;
+    }
+  });
+  const bannerSettings = account.settings.banner;
+  const banner =
+    bannerSettings && bannerSettings.text !== dismissedBanner
+      ? {
+          text: bannerSettings.text,
+          tone: bannerSettings.tone,
+          onDismiss: () => {
+            setDismissedBanner(bannerSettings.text);
+            try {
+              localStorage.setItem(BANNER_KEY, bannerSettings.text);
+            } catch {
+              /* private mode */
+            }
+          },
+        }
+      : null;
 
   const onMapSelect = useCallback(
     (id: string | null) => {
@@ -316,7 +399,7 @@ export function App() {
     [desktop, selected, monthView],
   );
 
-  const panel = (
+  const list = (
     <ListPanel
       rows={visible}
       counts={counts}
@@ -344,6 +427,9 @@ export function App() {
       query={query}
       setQuery={setQuery}
       desktop={desktop}
+      banner={banner}
+      alertsOn={alertsOn}
+      onAlerts={() => openPanel("alerts")}
     />
   );
 
@@ -358,6 +444,33 @@ export function App() {
       onBack={closeDetail}
       onShowOnMap={desktop ? undefined : showOnMap}
       showBack
+      alertHint={
+        alertsOn && favs.has(selected.hawker.id)
+          ? { on: true, text: "Telegram alert on: 8am on closure days", onClick: () => openPanel("alerts") }
+          : {
+              on: false,
+              text: favs.has(selected.hawker.id) ? "Get a Telegram alert on days it's closed" : "Star it for a Telegram alert on days it's closed",
+              onClick: () => {
+                if (!favs.has(selected.hawker.id)) favs.toggle(selected.hawker.id);
+                openPanel("alerts");
+              },
+            }
+      }
+    />
+  );
+
+  const alertsPanel = panel === "alerts" && (
+    <AlertsPanel
+      account={account}
+      hawkers={data?.hawkers ?? []}
+      favourites={favs.ids}
+      onToggleFavourite={favs.toggle}
+      syncError={sync.error}
+      overLimit={sync.overLimit}
+      today={today}
+      onBack={closePanel}
+      onOpenHawker={openFromPanel}
+      onAdmin={() => openPanel("admin")}
     />
   );
 
@@ -379,7 +492,13 @@ export function App() {
       {desktop ? (
         <>
           <aside className="glass absolute top-[max(1rem,var(--safe-top))] bottom-[max(1rem,var(--safe-bottom))] left-[max(1rem,var(--safe-left))] z-10 flex w-[408px] flex-col overflow-hidden rounded-3xl">
-            {detail ? <div className="animate-fade-in h-full overflow-y-auto">{detail}</div> : panel}
+            {alertsPanel ? (
+              <div className="animate-fade-in h-full overflow-y-auto">{alertsPanel}</div>
+            ) : detail ? (
+              <div className="animate-fade-in h-full overflow-y-auto">{detail}</div>
+            ) : (
+              list
+            )}
           </aside>
           <div className="absolute right-[max(1rem,var(--safe-right))] bottom-[max(2rem,calc(var(--safe-bottom)+1rem))] z-10 flex flex-col items-end gap-2">
             <LocateButton onClick={locate} busy={geo.status === "locating"} />
@@ -397,11 +516,13 @@ export function App() {
             day={day}
             today={today}
             onPick={pickFromSearch}
+            alertsOn={alertsOn}
+            onAlerts={() => openPanel("alerts")}
           />
 
           {view === "list" && (
             <div className="animate-fade-in absolute inset-0 z-10 flex flex-col bg-surface pt-[calc(var(--safe-top)+70px)] pr-(--safe-right) pl-(--safe-left)">
-              {panel}
+              {list}
             </div>
           )}
 
@@ -471,7 +592,30 @@ export function App() {
               {detail}
             </DismissibleSheet>
           )}
+
+          {alertsPanel && (
+            <DismissibleSheet
+              onDismiss={closePanel}
+              className="animate-sheet-in absolute inset-0 z-30 overflow-y-auto overscroll-contain bg-surface pr-(--safe-right) pl-(--safe-left)"
+            >
+              {alertsPanel}
+            </DismissibleSheet>
+          )}
         </>
+      )}
+
+      {panel === "admin" && account.me?.isAdmin && (
+        <div className="animate-fade-in absolute inset-0 z-40 overflow-y-auto overscroll-contain bg-surface pr-(--safe-right) pl-(--safe-left)">
+          <Suspense fallback={null}>
+            <AdminPanel
+              me={account.me}
+              hawkers={data?.hawkers ?? []}
+              today={today}
+              onBack={() => openPanel("alerts")}
+              onSettingsSaved={account.refreshSettings}
+            />
+          </Suspense>
+        </div>
       )}
 
       {geo.status === "denied" && <Toast title="Location access is off" detail="Turn it on to see what's nearby." />}
@@ -489,7 +633,11 @@ function TopBar({
   day,
   today,
   onPick,
+  alertsOn,
+  onAlerts,
 }: {
+  alertsOn: boolean;
+  onAlerts: () => void;
   query: string;
   setQuery: (q: string) => void;
   view: "map" | "list";
@@ -528,6 +676,7 @@ function TopBar({
             } else if (results.length) toList();
           }}
         />
+        <AlertsButton on={alertsOn} onClick={onAlerts} glass />
         {/* One toggle that names where it goes, rather than a two-way switch. */}
         <button
           type="button"
@@ -802,6 +951,9 @@ function ListPanel(props: {
   setQuery: (q: string) => void;
   /** Desktop sidebar: brand, search and the day strip live here. On a phone the map card has the days. */
   desktop: boolean;
+  banner: { text: string; tone: "info" | "warn"; onDismiss: () => void } | null;
+  alertsOn: boolean;
+  onAlerts: () => void;
 }) {
 
   // Scrolling down the list folds the day strip away; scrolling back up a bit (or
@@ -848,12 +1000,14 @@ function ListPanel(props: {
         {props.desktop && (
           <div className="flex items-center gap-2.5">
             <img src="/favicon.svg" alt="" className="size-8 rounded-lg" />
-            <div className="min-w-0">
+            <div className="min-w-0 flex-1">
               <h1 className="text-lg leading-tight font-bold">HawkerGoWhere</h1>
               <p className="text-xs text-secondary">Hawker centre closures in Singapore</p>
             </div>
+            <AlertsButton on={props.alertsOn} onClick={props.onAlerts} />
           </div>
         )}
+        {props.banner && <BannerView text={props.banner.text} tone={props.banner.tone} onDismiss={props.banner.onDismiss} />}
         {props.desktop && <SearchField query={props.query} setQuery={props.setQuery} flat />}
         {props.desktop && (
         <div
@@ -995,6 +1149,22 @@ function ListSkeleton() {
         </li>
       ))}
     </ul>
+  );
+}
+
+/** Bell for the Telegram alerts panel; rings (with a dot) while alerts are on. */
+function AlertsButton({ on, onClick, glass }: { on: boolean; onClick: () => void; glass?: boolean }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={on ? "Telegram alerts (on)" : "Telegram alerts"}
+      title="Telegram alerts"
+      className={`pressable relative grid shrink-0 place-items-center rounded-full ${glass ? "glass size-12" : "size-10 bg-sunken"}`}
+    >
+      {on ? <BellRing size={18} /> : <Bell size={18} />}
+      {on && <span className="absolute top-2.5 right-2.5 size-2 rounded-full bg-open ring-2 ring-(--surface)" />}
+    </button>
   );
 }
 

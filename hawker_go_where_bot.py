@@ -12,6 +12,7 @@ from telegram import (
     Update,
     InlineKeyboardMarkup,
     InlineKeyboardButton,
+    WebAppInfo,
 )
 from telegram.constants import ParseMode
 from telegram.ext import (
@@ -32,6 +33,8 @@ quarter = (
     1 if current_mth < 4 else 2 if current_mth < 7 else 3 if current_mth < 10 else 4
 )
 INVALID_DATES = ["TBC", "NA", "#N/A"]
+# The web app / Mini App (web/). Its Worker sends the favourite-hawker alerts.
+WEBAPP_URL = (dotenv_values(".env").get("WEBAPP_URL") or "https://hawker.bongzy.me").rstrip("/")
 
 
 def clean(text):
@@ -77,7 +80,8 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         "\- 🧹 Check which hawkers are closed for cleaning with /cleaning\.\n"
         "\- 🛠 Learn about hawkers undergoing renovations with /otherworks\.\n"
         "\- 📅 Get lists of hawkers closed today, tomorrow, or this week using /closedtoday, /closedtomorrow, and /closedthisweek\.\n"
-        "\- 🔍 Search for any specific hawker with the /search command\.\n\n"
+        "\- 🔍 Search for any specific hawker with the /search command\.\n"
+        "\- 🔔 Get a message at 8am on days your favourite hawkers are closed with /alerts\.\n\n"
         "Just tap on any of the commands above or type in a query\. Let's get started\!"
     )
     keyboard = [
@@ -88,6 +92,19 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     message = await update.message.reply_text(welcome_message, parse_mode=ParseMode.MARKDOWN_V2, reply_markup=reply_markup)
 
     await context.bot.pin_chat_message(chat_id=update.effective_chat.id, message_id=message.message_id)
+
+async def alerts(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    """Open the alerts screen of the Mini App (web_app buttons only work in private chats)."""
+    if update.effective_chat.type != "private":
+        await update.message.reply_text("Alerts are personal. Message me directly and send /alerts there.")
+        return
+    keyboard = [[InlineKeyboardButton("🔔 Set up alerts", web_app=WebAppInfo(url=f"{WEBAPP_URL}/?alerts=1"))]]
+    await update.message.reply_text(
+        "Star your favourite hawker centres in the app and turn on alerts. "
+        "I'll message you at 8am on days they're closed, and when NEA changes their dates.",
+        reply_markup=InlineKeyboardMarkup(keyboard),
+    )
+
 
 async def inline_query(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     """Handle the inline query. This is run when you type: @botusername <query>"""
@@ -368,6 +385,7 @@ def main() -> None:
     application.add_handler(CommandHandler("closedthisweek", closed_hawkers_this_week))
     application.add_handler(CommandHandler("hawkerinfo", hawker_info))
     application.add_handler(CommandHandler("search", search))
+    application.add_handler(CommandHandler("alerts", alerts))
 
     application.add_handler(InlineQueryHandler(inline_query))
     application.add_handler(MessageHandler(filters.LOCATION, handle_location))

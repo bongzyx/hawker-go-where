@@ -20,8 +20,37 @@
     "DATA_URL": "https://raw.githubusercontent.com/bongzyx/hawker-go-where/refs/heads/main/data/latest_data.json",
     // How long a fetched copy counts as fresh. Stale copies are still served
     // (and refreshed in the background) for up to a day.
-    "CACHE_TTL_SECONDS": "900"
+    "CACHE_TTL_SECONDS": "900",
+    // Comma-separated Telegram user ids with access to the admin screen (owners).
+    // More admins can be added from the admin screen.
+    "ADMIN_IDS": "175431085",
+    // Hawker links in alert messages open the Mini App when this is set.
+    "TG_APP_LINK": "",
+    // Public origin for links and the "Open HawkerGoWhere" button in messages.
+    "PUBLIC_URL": "https://hawker.bongzy.me",
+    // Messages per cron run / broadcast page. Keeps each invocation inside the
+    // Workers subrequest limit (50 on the free plan); the rest go next run.
+    "MAX_SENDS_PER_RUN": "40"
   },
+
+  // Alert subscribers, their favourites and the message log.
+  // Created with `npx wrangler d1 create hawker-db --location apac`.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "hawker-db",
+      "database_id": "b488c244-1f96-40c8-ba90-719dcf307a82",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  // 8–11am SGT (00–03 UTC), hourly: the 8am run sends the day's alerts and
+  // NEA date changes; later runs pick up anything the per-run cap left over.
+  "triggers": { "crons": ["0 0-3 * * *"] },
+  // Secrets (`npx wrangler secret put <NAME>`; locally from .dev.vars):
+  //   HAWKER_BOT_TOKEN  @HawkerGoWhereBot's token. Verifies Mini App initData and
+  //                     Login Widget sign-ins, and sends the alerts.
+  //   SESSION_SECRET    optional; signs web sessions (defaults to a key derived from the bot token).
 
   // Wrangler creates the DNS record and certificate on deploy.
   "routes": [{ "pattern": "hawker.bongzy.me", "custom_domain": true }],

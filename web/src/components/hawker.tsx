@@ -1,4 +1,4 @@
-import { ArrowLeft, ChevronRight, Map as MapIcon, MapPin, Navigation, PersonStanding, ShoppingBasket, Share2, Soup, Star } from "lucide-react";
+import { ArrowLeft, BellRing, ChevronRight, Map as MapIcon, MapPin, Navigation, PersonStanding, ShoppingBasket, Share2, Soup, Star } from "lucide-react";
 import { useState } from "react";
 import type { Hawker } from "../../shared/types";
 import { formatRange, relativeDays } from "../lib/dates";
@@ -147,6 +147,7 @@ export function HawkerDetail({
   onToggleFavourite,
   onShowOnMap,
   showBack,
+  alertHint,
 }: {
   row: Row;
   day: string;
@@ -157,6 +158,8 @@ export function HawkerDetail({
   /** Only where the map is hidden behind the detail (mobile). */
   onShowOnMap?: () => void;
   showBack: boolean;
+  /** One line linking to Telegram alerts: on for this hawker, or an invitation. */
+  alertHint?: { on: boolean; text: string; onClick: () => void };
 }) {
   const { hawker, status, distance } = row;
   const [photoOk, setPhotoOk] = useState(true);
@@ -237,6 +240,21 @@ export function HawkerDetail({
           </div>
         </div>
         {toast && <p className="-mt-3 text-center text-xs text-secondary">{toast}</p>}
+
+        {alertHint && (
+          <button
+            type="button"
+            onClick={() => {
+              haptics.select();
+              alertHint.onClick();
+            }}
+            className="row -mt-2 flex items-center gap-2.5 rounded-2xl bg-elevated px-3.5 py-3 text-left text-[14px]"
+          >
+            <BellRing size={16} className="shrink-0" style={{ color: alertHint.on ? "var(--status-open)" : "var(--text-secondary)" }} />
+            <span className="min-w-0 flex-1 font-medium">{alertHint.text}</span>
+            <ChevronRight size={15} className="shrink-0 text-secondary" />
+          </button>
+        )}
 
         <section className="rounded-2xl bg-elevated p-4">
           <div className="mb-2 flex items-baseline justify-between">

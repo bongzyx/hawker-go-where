@@ -1,3 +1,11 @@
 # Local Worker secrets for `npm run dev`. Copy to .dev.vars (gitignored).
+# @HawkerGoWhereBot's token: verifies Telegram sign-ins and sends alerts.
+# Use a separate test bot locally if you don't want real messages going out.
+HAWKER_BOT_TOKEN=1111111111:replace-with-bot-token
+# Local only: pretend to be this Telegram user when no initData/session is sent.
+# Honoured only for requests to localhost, never in production.
+HAWKER_DEV_USER_ID=175431085
 # Only needed once the data repo is private. Fine-grained PAT, Contents: read-only, this repo only.
-GITHUB_TOKEN=github_pat_xxx
+# GITHUB_TOKEN=github_pat_xxx
+# Log Telegram messages to the terminal instead of sending them.
+HAWKER_DRY_RUN=1
