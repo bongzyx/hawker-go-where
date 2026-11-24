@@ -1,8 +1,9 @@
-import { Bell, BellRing, CalendarDays, Focus, List, LocateFixed, MapPinOff, Map as MapIcon, Navigation, RefreshCw, Scan, Search, Star, X } from "lucide-react";
+import { Bell, BellRing, CalendarDays, Focus, List, LocateFixed, MapPinOff, Map as MapIcon, Navigation, RefreshCw, Scan, Search, Star, X, ZoomIn } from "lucide-react";
 import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { HawkerCard, HawkerDetail, HawkerRow, type Row } from "./components/hawker";
 import type { MapPoint } from "./components/MapView";
 import { DismissibleSheet } from "./components/DismissibleSheet";
+import { MorphSheet } from "./components/MorphSheet";
 import { ScrollRow } from "./components/ScrollRow";
 import { Swipeable } from "./components/Swipeable";
 import { AlertsPanel } from "./components/AlertsPanel";
@@ -99,6 +100,8 @@ export function App() {
   const [focusKey, setFocusKey] = useState(() => (initialHawkerId() ? 1 : 0));
   const [meKey, setMeKey] = useState(0);
   const [fitKey, setFitKey] = useState(0);
+  const [framed, setFramed] = useState(false);
+  const mapCard = useRef<HTMLDivElement>(null);
   const [panel, setPanel] = useState<Panel>(initialPanel);
   const pushed = useRef(false);
   const wantsFly = useRef(false);
@@ -507,6 +510,7 @@ export function App() {
         focusKey={focusKey}
         meKey={meKey}
         fitKey={fitKey}
+        onFramedChange={setFramed}
         />
       </Suspense>
 
@@ -522,7 +526,7 @@ export function App() {
             )}
           </aside>
           <div className="absolute right-[max(1rem,var(--safe-right))] bottom-[max(2rem,calc(var(--safe-bottom)+1rem))] z-10 flex flex-col items-end gap-2">
-            <FitButton onClick={fit} focus={!!selected} />
+            <FitButton onClick={fit} mode={selected ? "focus" : framed ? "zoomIn" : "fit"} />
             <LocateButton onClick={locate} busy={geo.status === "locating"} />
             <MapLegend counts={counts} filter={filter} setFilter={setFilter} />
           </div>
@@ -542,23 +546,18 @@ export function App() {
             onAlerts={() => openPanel("alerts")}
           />
 
-          {view === "list" && (
-            <div className="animate-fade-in absolute inset-0 z-10 flex flex-col bg-surface pt-[calc(var(--safe-top)+70px)] pr-(--safe-right) pl-(--safe-left)">
-              {list}
-            </div>
-          )}
-
-          {view === "map" && (
-            <div
+          {/* Stays laid out under the list, so the list can fold into its card. */}
+          <div
+              inert={view === "list"}
               className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col gap-2 pr-[calc(var(--safe-right)+12px)] pl-[calc(var(--safe-left)+12px)]"
               // The home indicator only needs ~22px clear; a full inset plus a gap floats the card.
               style={{ paddingBottom: "max(12px, calc(var(--safe-bottom) - 12px))" }}
             >
               <div className="flex flex-col items-end gap-2">
-                <FitButton onClick={fit} focus={!!selected} />
+                <FitButton onClick={fit} mode={selected ? "focus" : framed ? "zoomIn" : "fit"} />
                 <LocateButton onClick={locate} busy={geo.status === "locating"} />
               </div>
-              <div className="pointer-events-auto">
+              <div ref={mapCard} className="pointer-events-auto">
                 {selected ? (
                   <Swipeable
                     canPrev={swipeIndex > 0}
@@ -604,8 +603,17 @@ export function App() {
                   </div>
                 )}
               </div>
-            </div>
-          )}
+          </div>
+
+          {/* Pull the list down from the top of its scroll and it folds back into the map card. */}
+          <MorphSheet
+            open={view === "list"}
+            onDismiss={() => setView("map")}
+            target={mapCard}
+            className="absolute inset-0 z-10 flex flex-col bg-surface pt-[calc(var(--safe-top)+70px)] pr-(--safe-right) pl-(--safe-left)"
+          >
+            {list}
+          </MorphSheet>
 
           {detail && (
             <DismissibleSheet
@@ -908,7 +916,7 @@ function SummaryChips({
   const closed = counts.closed + counts.works;
   const n = (k: Filter) => (k === "closed" ? closed : k === "all" ? 0 : counts[k as State]);
   return (
-    <div>
+    <div data-morph>
       <p className="mb-2 px-1 text-[13px] text-secondary">
         <span className="font-semibold text-primary">{day === today ? "Today" : formatDay(day)}</span> ·{" "}
         <span className="tabular">{closed}</span> closed · <span className="tabular">{counts.soon}</span> closing within 7 days
@@ -1188,8 +1196,15 @@ function AlertsButton({ on, onClick, glass }: { on: boolean; onClick: () => void
   );
 }
 
-function FitButton({ onClick, focus }: { onClick: () => void; focus: boolean }) {
-  const label = focus ? "Zoom to this hawker" : "Show every hawker";
+const FIT = {
+  focus: { label: "Zoom to this hawker", Icon: Focus },
+  fit: { label: "Show every hawker", Icon: Scan },
+  // Everything is already in view, so framing it again would do nothing.
+  zoomIn: { label: "Zoom back in", Icon: ZoomIn },
+} as const;
+
+function FitButton({ onClick, mode }: { onClick: () => void; mode: keyof typeof FIT }) {
+  const { label, Icon } = FIT[mode];
   return (
     <button
       type="button"
@@ -1198,7 +1213,7 @@ function FitButton({ onClick, focus }: { onClick: () => void; focus: boolean }) 
       title={label}
       className="glass pressable pointer-events-auto grid size-11 place-items-center rounded-full"
     >
-      {focus ? <Focus size={18} /> : <Scan size={18} />}
+      <Icon key={mode} size={18} className="animate-fade-in" />
     </button>
   );
 }

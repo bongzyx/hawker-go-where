@@ -45,9 +45,16 @@ type Props = {
   focusKey: number;
   /** Bumped to fly to the user's location. */
   meKey: number;
-  /** Bumped to frame every pin on the map. */
+  /**
+   * Bumped to frame every pin on the map; when every pin is already in view,
+   * it zooms back in instead (to where the camera was before, else to you).
+   */
   fitKey: number;
+  /** Told whether every pin is currently in view, so the fit button can flip to zoom in. */
+  onFramedChange?: (framed: boolean) => void;
 };
+
+type Camera = { center: [number, number]; zoom: number };
 
 // Free, keyless vector tiles (OpenMapTiles schema). Swap for self-hosted
 // PMTiles (as TransitGo does) if traffic ever warrants it.
@@ -239,12 +246,35 @@ function pointFeature(p: LatLng): Feature {
   return { type: "Feature", geometry: { type: "Point", coordinates: [p.lng, p.lat] }, properties: {} };
 }
 
-export function MapView({ points, selectedId, onSelect, me, dark, padding, focusKey, meKey, fitKey }: Props) {
+export function MapView({ points, selectedId, onSelect, me, dark, padding, focusKey, meKey, fitKey, onFramedChange }: Props) {
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MlMap | null>(null);
   const ready = useRef(false);
-  const latest = useRef({ points, me, selectedId, onSelect });
-  latest.current = { points, me, selectedId, onSelect };
+  const latest = useRef({ points, me, selectedId, onSelect, onFramedChange });
+  latest.current = { points, me, selectedId, onSelect, onFramedChange };
+  const beforeFit = useRef<Camera | null>(null);
+  const framedNow = useRef<boolean | null>(null);
+
+  /** Every pin sits inside the part of the map not covered by floating UI. */
+  const isFramed = () => {
+    const map = mapRef.current;
+    const pts = latest.current.points;
+    if (!map || !pts.length) return false;
+    const { top = 0, bottom = 0, left = 0, right = 0 } = map.getPadding();
+    const { clientWidth: w, clientHeight: h } = map.getContainer();
+    const slack = 4;
+    return pts.every((p) => {
+      const { x, y } = map.project([p.lng, p.lat]);
+      return x >= left - slack && x <= w - right + slack && y >= top - slack && y <= h - bottom + slack;
+    });
+  };
+  const reportFramed = useRef(() => {});
+  reportFramed.current = () => {
+    const framed = isFramed();
+    if (framed === framedNow.current) return;
+    framedNow.current = framed;
+    latest.current.onFramedChange?.(framed);
+  };
 
   // Create once.
   useEffect(() => {
@@ -293,6 +323,8 @@ export function MapView({ points, selectedId, onSelect, me, dark, padding, focus
     map.on("style.load", onStyle);
     map.setStyle(dark ? STYLE_URL.dark : STYLE_URL.light, { diff: false, transformStyle });
     map.on("error", (e) => console.warn("map:", e.error?.message ?? e));
+    map.on("moveend", () => reportFramed.current());
+    map.on("resize", () => reportFramed.current());
 
     map.on("click", "hawkers", (e: MapLayerMouseEvent) => {
       const id = e.features?.[0]?.properties?.id as string | undefined;
@@ -361,6 +393,7 @@ export function MapView({ points, selectedId, onSelect, me, dark, padding, focus
   useEffect(() => {
     const source = mapRef.current?.getSource("hawkers") as GeoJSONSource | undefined;
     source?.setData(toGeoJSON(points));
+    reportFramed.current();
   }, [points]);
 
   useEffect(() => {
@@ -375,6 +408,7 @@ export function MapView({ points, selectedId, onSelect, me, dark, padding, focus
 
   useEffect(() => {
     mapRef.current?.setPadding(padding);
+    reportFramed.current();
   }, [padding]);
 
   useEffect(() => {
@@ -389,6 +423,17 @@ export function MapView({ points, selectedId, onSelect, me, dark, padding, focus
   useEffect(() => {
     const map = mapRef.current;
     if (!fitKey || !map || !points.length) return;
+    if (isFramed()) {
+      // Already showing everything: go back to where we were, else to you, else just closer.
+      const back = beforeFit.current;
+      beforeFit.current = null;
+      if (back) map.easeTo({ ...back, duration: 700 });
+      else if (me) map.easeTo({ center: [me.lng, me.lat], zoom: 14, padding, duration: 700 });
+      else map.easeTo({ zoom: map.getZoom() + 2, duration: 700 });
+      return;
+    }
+    const c = map.getCenter();
+    beforeFit.current = { center: [c.lng, c.lat], zoom: map.getZoom() };
     let [w, s, e, n] = [Infinity, Infinity, -Infinity, -Infinity];
     for (const p of points) {
       w = Math.min(w, p.lng);
