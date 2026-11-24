@@ -260,7 +260,7 @@ export function HawkerDetail({
         </div>
         {toast && <p className="-mt-3 text-center text-xs text-secondary">{toast}</p>}
 
-        {alertHint && (
+        {alertHint && !status.unlisted && (
           <button
             type="button"
             onClick={() => {
