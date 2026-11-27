@@ -1,3 +1,11 @@
+## 2026-11-27
+
+
+🔵 **Changed**: 6 Ang Mo Kio Ave 1 Blk 341 (Teck Ghee Court):
+  - q4_cleaningstartdate: `2/11/2026` -> `30/11/2026`
+  - q4_cleaningenddate: `4/11/2026` -> `30/11/2026`
+  - remarks_q4: `nil` -> `Only the cooked food section is closed.`
+
 ## 2026-11-03
 
 
