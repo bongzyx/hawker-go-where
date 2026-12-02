@@ -1,4 +1,4 @@
-import { Bell, BellRing, CalendarDays, Focus, List, LocateFixed, MapPinOff, Map as MapIcon, Navigation, RefreshCw, Scan, Search, Star, X, ZoomIn } from "lucide-react";
+import { Bell, BellRing, CalendarDays, ChevronLeft, ChevronRight, ChevronsUpDown, Focus, List, LocateFixed, MapPinOff, Map as MapIcon, Navigation, RefreshCw, Scan, Search, Star, X, ZoomIn } from "lucide-react";
 import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { HawkerCard, HawkerDetail, HawkerRow, type Row } from "./components/hawker";
 import type { MapPoint } from "./components/MapView";
@@ -96,7 +96,8 @@ export function App() {
   const [sort, setSort] = useState<Sort>("status");
   const [view, setView] = useState<"map" | "list">("map");
   const [selectedId, setSelectedId] = useState<string | null>(initialHawkerId);
-  const [detailOpen, setDetailOpen] = useState(() => initialHawkerId() !== null);
+  // ?h=<id> opens the detail; ?h=<id>&map just picks it on the map.
+  const [detailOpen, setDetailOpen] = useState(() => initialHawkerId() !== null && !new URLSearchParams(window.location.search).has("map"));
   const [focusKey, setFocusKey] = useState(() => (initialHawkerId() ? 1 : 0));
   const [meKey, setMeKey] = useState(0);
   const [fitKey, setFitKey] = useState(0);
@@ -217,6 +218,36 @@ export function App() {
     fromSwipe.current = true;
     setSelectedId(next.hawker.id);
     setFocusKey((k) => k + 1);
+  };
+
+  // Keep the picked hawker in the address bar, so the page can be shared or reloaded
+  // as it is. The detail and the panels write their own URLs (with history entries).
+  useEffect(() => {
+    if (panel || detailOpen) return;
+    const url = selectedId ? `?h=${encodeURIComponent(selectedId)}&map` : window.location.pathname;
+    if (window.location.search !== (selectedId ? url : "")) window.history.replaceState(window.history.state, "", url);
+  }, [selectedId, detailOpen, panel]);
+
+  // Tapping the stepper's label moves to the next filter that has any hawkers. The
+  // picked hawker stays if it is in it; otherwise the nearest one that is takes over.
+  const cycleFilter = () => {
+    const order: Filter[] = ["all", "favourites", "closed", "soon", "open"];
+    const cur = rows.find((r) => r.hawker.id === selectedId)?.hawker;
+    for (let i = 1; i < order.length; i++) {
+      const next = order[(order.indexOf(filter) + i) % order.length];
+      const pool = searched.filter((r) => inFilter(r, next, favs.ids));
+      if (!pool.length) continue;
+      haptics.select();
+      setFilter(next);
+      if (cur && !pool.some((r) => r.hawker.id === cur.id)) {
+        const kx = Math.cos((cur.lat * Math.PI) / 180);
+        const d = (r: Row) => ((r.hawker.lng - cur.lng) * kx) ** 2 + (r.hawker.lat - cur.lat) ** 2;
+        const nearest = pool.reduce((a, b) => (d(b) < d(a) ? b : a));
+        setSelectedId(nearest.hawker.id);
+        setFocusKey((k) => k + 1);
+      }
+      return;
+    }
   };
 
   // A deep link to an id that does not exist should not leave an empty detail open.
@@ -366,10 +397,13 @@ export function App() {
     [desktop, openDetail, openFromPanel, panel, detailOpen, closeDetail],
   );
 
-  // Frame the picked hawker if there is one, else every pin the filters leave on the map.
+  // With a hawker picked the button toggles between it and every pin: zoomed out
+  // (all pins in view) it zooms to the hawker, anywhere else it shows them all.
+  // With none picked it frames every pin, or zooms back in once they all show.
+  const fitMode: keyof typeof FIT = selected ? (framed ? "focus" : "fit") : framed ? "zoomIn" : "fit";
   const fit = () => {
     haptics.select();
-    if (selected) setFocusKey((k) => k + 1);
+    if (fitMode === "focus") setFocusKey((k) => k + 1);
     else setFitKey((k) => k + 1);
   };
 
@@ -526,7 +560,7 @@ export function App() {
             )}
           </aside>
           <div className="absolute right-[max(1rem,var(--safe-right))] bottom-[max(2rem,calc(var(--safe-bottom)+1rem))] z-10 flex flex-col items-end gap-2">
-            <FitButton onClick={fit} mode={selected ? "focus" : framed ? "zoomIn" : "fit"} />
+            <FitButton onClick={fit} mode={fitMode} />
             <LocateButton onClick={locate} busy={geo.status === "locating"} />
             <MapLegend counts={counts} filter={filter} setFilter={setFilter} />
           </div>
@@ -553,9 +587,16 @@ export function App() {
               // The home indicator only needs ~22px clear; a full inset plus a gap floats the card.
               style={{ paddingBottom: "max(12px, calc(var(--safe-bottom) - 12px))" }}
             >
-              <div className="flex flex-col items-end gap-2">
-                <FitButton onClick={fit} mode={selected ? "focus" : framed ? "zoomIn" : "fit"} />
-                <LocateButton onClick={locate} busy={geo.status === "locating"} />
+              <div className="flex items-end justify-between gap-2">
+                {selected && swipeIndex >= 0 ? (
+                  <CardStepper index={swipeIndex} total={swipeOrder.length} filter={filter} onStep={swipeTo} onCycleFilter={cycleFilter} />
+                ) : (
+                  <span />
+                )}
+                <div className="flex flex-col items-end gap-2">
+                  <FitButton onClick={fit} mode={fitMode} />
+                  <LocateButton onClick={locate} busy={geo.status === "locating"} />
+                </div>
               </div>
               <div ref={mapCard} className="pointer-events-auto">
                 {selected ? (
@@ -923,7 +964,7 @@ function SummaryChips({
       </p>
       <div className="flex items-center gap-1.5">
       <div className="min-w-0 flex-1">
-      <ScrollRow className="flex gap-1.5">
+      <ScrollRow activeKey={filter} className="flex gap-1.5">
         <Chip active={filter === "all"} onClick={() => setFilter("all")}>
           All
         </Chip>
@@ -1193,6 +1234,53 @@ function AlertsButton({ on, onClick, glass }: { on: boolean; onClick: () => void
       {on ? <BellRing size={18} /> : <Bell size={18} />}
       {on && <span className="absolute top-2.5 right-2.5 size-2 rounded-full bg-open ring-2 ring-(--surface)" />}
     </button>
+  );
+}
+
+/** Steps through the hawkers the filters leave, as an alternative to swiping the card. */
+function CardStepper({
+  index,
+  total,
+  filter,
+  onStep,
+  onCycleFilter,
+}: {
+  index: number;
+  total: number;
+  filter: Filter;
+  onStep: (dir: 1 | -1) => void;
+  onCycleFilter: () => void;
+}) {
+  const label = filter === "all" ? "All" : filter === "favourites" ? "Favourites" : (CHIP_STATES.find((c) => c.key === filter)?.label ?? "");
+  const btn = "pressable grid size-11 shrink-0 place-items-center rounded-full disabled:opacity-30";
+  return (
+    <div className="glass pointer-events-auto flex h-11 items-center rounded-full" role="group" aria-label="Browse hawkers">
+      <button type="button" className={btn} disabled={index <= 0} onClick={() => onStep(-1)} aria-label="Previous hawker">
+        <ChevronLeft size={18} />
+      </button>
+      <button
+        type="button"
+        onClick={onCycleFilter}
+        aria-label={`${index + 1} of ${total}, showing ${label}. Tap for the next filter.`}
+        title="Tap for the next filter"
+        className="pressable flex h-8 items-center gap-1.5 rounded-full px-0.5 text-[13px] font-medium whitespace-nowrap"
+        aria-live="polite"
+      >
+        <span className="tabular">
+          {index + 1}
+          <span className="text-secondary"> / {total}</span>
+        </span>
+        <span className="ml-0.5 flex items-center gap-1">
+          {filter !== "all" && filter !== "favourites" && <StatusDot state={CHIP_STATES.find((c) => c.key === filter)!.state!} size={8} />}
+          {filter === "favourites" && <Star size={12} fill="var(--status-soon)" color="var(--status-soon)" />}
+          {label}
+        </span>
+        <ChevronsUpDown size={12} className="text-secondary" />
+      </button>
+      <button type="button" className={btn} disabled={index >= total - 1} onClick={() => onStep(1)} aria-label="Next hawker">
+        <ChevronRight size={18} />
+      </button>
+    </div>
   );
 }
 

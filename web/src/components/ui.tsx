@@ -3,6 +3,7 @@ import { Fragment, useEffect, useLayoutEffect, useRef, type ReactNode } from "re
 import { createPortal } from "react-dom";
 import type { BannerTone } from "../../shared/settings";
 import { bindBackButton, haptics } from "../lib/telegram";
+import { ScrollRow } from "./ScrollRow";
 
 /**
  * Building blocks for the alerts and admin panels, ported from Huat Master's
@@ -176,17 +177,18 @@ export function OptionChips<T extends string | number>({
   onChange,
   label,
   disabled,
+  scroll,
 }: {
   options: { value: T; label: ReactNode }[];
   value: T | T[];
   onChange: (v: T) => void;
   label: string;
   disabled?: boolean;
+  /** One row that scrolls sideways (keeping the picked chip in view) instead of wrapping. */
+  scroll?: boolean;
 }) {
   const on = (v: T) => (Array.isArray(value) ? value.includes(v) : value === v);
-  return (
-    <div role="group" aria-label={label} className="flex flex-wrap gap-1.5">
-      {options.map((o) => (
+  const chips = options.map((o) => (
         <button
           key={String(o.value)}
           type="button"
@@ -196,7 +198,7 @@ export function OptionChips<T extends string | number>({
             haptics.select();
             onChange(o.value);
           }}
-          className="pressable tabular h-9 rounded-full px-3.5 text-[13px] font-medium disabled:opacity-50"
+          className="pressable tabular h-9 shrink-0 whitespace-nowrap rounded-full px-3.5 text-[13px] font-medium disabled:opacity-50"
           style={{
             background: on(o.value) ? "var(--accent)" : "var(--surface-sunken)",
             color: on(o.value) ? "var(--accent-text)" : "var(--text-primary)",
@@ -204,7 +206,16 @@ export function OptionChips<T extends string | number>({
         >
           {o.label}
         </button>
-      ))}
+      ));
+  if (scroll)
+    return (
+      <ScrollRow role="group" aria-label={label} activeKey={Array.isArray(value) ? value.join() : value} className="flex gap-1.5">
+        {chips}
+      </ScrollRow>
+    );
+  return (
+    <div role="group" aria-label={label} className="flex flex-wrap gap-1.5">
+      {chips}
     </div>
   );
 }

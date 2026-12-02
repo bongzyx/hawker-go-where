@@ -97,7 +97,9 @@ export function MorphSheet({
       : "none";
     if (p === 0 && opacity === 1) {
       n.style.transform = "";
-      n.style.clipPath = "";
+      // Not "" (none): none -> inset() can't be interpolated, so the clip would snap
+      // to the card's outline at once instead of shrinking into it.
+      n.style.clipPath = "inset(0px round 0px)";
       n.style.opacity = "";
       return;
     }
@@ -135,7 +137,8 @@ export function MorphSheet({
       return;
     }
     place(g, 1, 0, 340, [140, 200]); // fold, then hand over to the card
-    const t = window.setTimeout(() => setMounted(false), 320);
+    // Unmount once the fade has finished (200 + 140), not while it is still visible.
+    const t = window.setTimeout(() => setMounted(false), 360);
     return () => window.clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, mounted]);
@@ -202,7 +205,7 @@ export function MorphSheet({
 
   if (!mounted) return null;
   return (
-    <div ref={el} className={className} style={{ willChange: "transform, clip-path, opacity" }} aria-hidden={!open || undefined}>
+    <div ref={el} className={className} style={{ willChange: "transform, clip-path, opacity", clipPath: "inset(0px round 0px)" }} aria-hidden={!open || undefined}>
       {children}
     </div>
   );

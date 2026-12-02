@@ -1,7 +1,11 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type HTMLAttributes, type Ref } from "react";
 
-type Props = HTMLAttributes<HTMLDivElement> & { ref?: Ref<HTMLDivElement> };
+type Props = HTMLAttributes<HTMLDivElement> & {
+  ref?: Ref<HTMLDivElement>;
+  /** When this changes, the child marked aria-pressed="true" or aria-selected="true" is scrolled into view (the row only, never the page). */
+  activeKey?: unknown;
+};
 
 /**
  * A horizontally scrolling row that shows there is more to see.
@@ -12,9 +16,25 @@ type Props = HTMLAttributes<HTMLDivElement> & { ref?: Ref<HTMLDivElement> };
  *   plain vertical wheel scrolls the row sideways (passing through once it hits
  *   the end, so it never traps the page).
  */
-export function ScrollRow({ ref, className = "", children, style, ...rest }: Props) {
+export function ScrollRow({ ref, activeKey, className = "", children, style, ...rest }: Props) {
   const node = useRef<HTMLDivElement | null>(null);
   const [edges, setEdges] = useState({ start: true, end: true });
+  const first = useRef(true);
+
+  useEffect(() => {
+    const el = node.current;
+    const item = el?.querySelector<HTMLElement>(':scope > [aria-pressed="true"], :scope > [aria-selected="true"]');
+    if (!el || !item) return;
+    // Bring it fully into view with a little room for the feathered edge.
+    const pad = 40;
+    const left = item.offsetLeft - el.offsetLeft;
+    const right = left + item.offsetWidth;
+    let target = el.scrollLeft;
+    if (left - pad < el.scrollLeft) target = left - pad;
+    else if (right + pad > el.scrollLeft + el.clientWidth) target = right + pad - el.clientWidth;
+    if (target !== el.scrollLeft) el.scrollTo({ left: Math.max(0, target), behavior: first.current ? "auto" : "smooth" });
+    first.current = false;
+  }, [activeKey]);
 
   const update = useCallback(() => {
     const el = node.current;

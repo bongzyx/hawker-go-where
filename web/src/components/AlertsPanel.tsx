@@ -395,13 +395,13 @@ function Footer({ me, account, onAdmin }: { me: Me; account: Account; onAdmin: (
   return (
     <>
       {me.isAdmin && (
-        <button type="button" onClick={onAdmin} className="row flex w-full items-center gap-3 rounded-2xl bg-elevated p-4 text-left">
+        <button type="button" onClick={onAdmin} className="row flex w-full items-center gap-3 rounded-2xl bg-elevated px-4 py-3 text-left">
           <span className="grid size-10 shrink-0 place-items-center rounded-full bg-accent text-accent-text">
             <ShieldCheck size={18} />
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block text-[15px] font-semibold">Admin</span>
-            <span className="block text-[13px] text-secondary">Subscribers, alert runs, announcements, settings</span>
+            <span className="block text-[15px] leading-5 font-semibold">Admin</span>
+            <span className="block truncate text-[13px] leading-[18px] text-secondary">People, alert runs and settings</span>
           </span>
           <ChevronRight size={16} className="shrink-0 text-secondary" />
         </button>

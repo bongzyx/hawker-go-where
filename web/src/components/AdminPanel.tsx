@@ -109,7 +109,7 @@ export function AdminPanel({
         }
       />
       <div className="mx-auto w-full max-w-5xl px-3 sm:px-6">
-        <ScrollRow className="no-scrollbar -mx-3 flex gap-1.5 px-3 pb-3 sm:mx-0 sm:px-0">
+        <ScrollRow activeKey={section} className="no-scrollbar -mx-3 flex gap-1.5 px-3 pb-3 sm:mx-0 sm:px-0">
           {SECTIONS.map((s) => (
             <button
               key={s.key}
@@ -426,7 +426,7 @@ function People({
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-        <label className="flex h-11 min-w-0 flex-1 items-center gap-2.5 rounded-full bg-sunken px-4">
+        <label className="flex h-11 min-w-0 shrink-0 items-center sm:flex-1 gap-2.5 rounded-full bg-sunken px-4">
           <Search size={16} className="shrink-0 text-secondary" />
           <input
             value={q}
@@ -440,7 +440,9 @@ function People({
             </button>
           )}
         </label>
-        <OptionChips label="Filter" value={filter} onChange={setFilter} options={filters.map((f) => ({ value: f.key, label: f.label }))} />
+        <div className="min-w-0">
+          <OptionChips scroll label="Filter" value={filter} onChange={setFilter} options={filters.map((f) => ({ value: f.key, label: f.label }))} />
+        </div>
       </div>
 
       {list.length ? (
@@ -900,11 +902,20 @@ function SettingsSection({ data, onSaved }: { data: Payload; onSaved: (s: AppSet
 
       {error && <Notice tone="error">{error}</Notice>}
       {note && <Notice tone="ok">{note}</Notice>}
-      {/* Pinned to the bottom while there's something to save. */}
-      <div className={`sticky bottom-[calc(var(--safe-bottom)+0.75rem)] z-10 flex justify-end transition-opacity ${dirty ? "opacity-100" : "pointer-events-none opacity-0"}`}>
-        <div className="glass flex items-center gap-2 rounded-full p-1.5 pl-4">
-          <span className="text-[13px] font-medium">Unsaved changes</span>
-          <Button size="sm" variant="ghost" onClick={() => setDraft(data.settings)}>
+      {/* Room for the bar below, so it never covers the last card. */}
+      <div aria-hidden className="h-16" />
+      {/* Floats centred at the bottom of the screen while there's something to save. */}
+      <div
+        className={`pointer-events-none fixed inset-x-0 bottom-[max(1rem,calc(var(--safe-bottom)+0.5rem))] z-50 flex justify-center px-3 transition-[opacity,transform] duration-200 ${
+          dirty ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
+        }`}
+      >
+        <div inert={!dirty} className="glass pointer-events-auto flex w-full max-w-md items-center gap-2 rounded-2xl p-2 pl-4">
+          <span className="flex min-w-0 flex-1 items-center gap-2 text-[14px] font-semibold">
+            <span className="size-2 shrink-0 rounded-full bg-soon" />
+            <span className="truncate">Unsaved changes</span>
+          </span>
+          <Button size="sm" variant="secondary" onClick={() => setDraft(data.settings)}>
             Discard
           </Button>
           <Button size="sm" busy={busy} onClick={save}>
@@ -925,6 +936,7 @@ function Logs({ data }: { data: Payload }) {
   return (
     <div className="flex flex-col gap-3">
       <OptionChips
+        scroll
         label="Filter"
         value={filter}
         onChange={setFilter}

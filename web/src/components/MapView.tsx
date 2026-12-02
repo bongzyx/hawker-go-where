@@ -268,9 +268,12 @@ export function MapView({ points, selectedId, onSelect, me, dark, padding, focus
       return x >= left - slack && x <= w - right + slack && y >= top - slack && y <= h - bottom + slack;
     });
   };
+  // fitBounds can stop short of every pin (the zoom floor, the island bounds, a short
+  // phone), so "we just framed them all" counts as framed until the camera moves on.
+  const fitted = useRef(false);
   const reportFramed = useRef(() => {});
   reportFramed.current = () => {
-    const framed = isFramed();
+    const framed = fitted.current || isFramed();
     if (framed === framedNow.current) return;
     framedNow.current = framed;
     latest.current.onFramedChange?.(framed);
@@ -323,6 +326,10 @@ export function MapView({ points, selectedId, onSelect, me, dark, padding, focus
     map.on("style.load", onStyle);
     map.setStyle(dark ? STYLE_URL.dark : STYLE_URL.light, { diff: false, transformStyle });
     map.on("error", (e) => console.warn("map:", e.error?.message ?? e));
+    // A drag, pinch or wheel by the user means the fitted view is gone.
+    map.on("movestart", (e) => {
+      if ((e as { originalEvent?: unknown }).originalEvent) fitted.current = false;
+    });
     map.on("moveend", () => reportFramed.current());
     map.on("resize", () => reportFramed.current());
 
@@ -416,6 +423,7 @@ export function MapView({ points, selectedId, onSelect, me, dark, padding, focus
     const map = mapRef.current;
     const target = points.find((p) => p.id === selectedId);
     if (!map || !target) return;
+    fitted.current = false;
     map.easeTo({ center: [target.lng, target.lat], zoom: Math.max(map.getZoom(), 14.5), padding, duration: 700 });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [focusKey]);
@@ -423,8 +431,9 @@ export function MapView({ points, selectedId, onSelect, me, dark, padding, focus
   useEffect(() => {
     const map = mapRef.current;
     if (!fitKey || !map || !points.length) return;
-    if (isFramed()) {
+    if (fitted.current || isFramed()) {
       // Already showing everything: go back to where we were, else to you, else just closer.
+      fitted.current = false;
       const back = beforeFit.current;
       beforeFit.current = null;
       if (back) map.easeTo({ ...back, duration: 700 });
@@ -442,12 +451,14 @@ export function MapView({ points, selectedId, onSelect, me, dark, padding, focus
       n = Math.max(n, p.lat);
     }
     // On top of the map's own padding (the sidebar, the bottom card); one pin stops at street level.
+    fitted.current = true;
     map.fitBounds([[w, s], [e, n]], { padding: 40, maxZoom: 15, duration: 700 });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fitKey]);
 
   useEffect(() => {
     if (!meKey || !me) return;
+    fitted.current = false;
     mapRef.current?.easeTo({ center: [me.lng, me.lat], zoom: 14, padding, duration: 700 });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [meKey, me]);
