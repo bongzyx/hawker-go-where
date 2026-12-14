@@ -210,7 +210,8 @@ export function HawkerDetail({
             className="aspect-[16/9] w-full bg-sunken object-cover"
           />
         ) : (
-          <div className="h-16" />
+          // No photo: clear the status bar and the floating back button (safe-top + 0.75rem + 2.5rem).
+          <div style={{ height: "calc(var(--safe-top) + 3.5rem)" }} />
         )}
         {hawker.photoUrl && photoOk && hawker.photoCredit && (
           <button
