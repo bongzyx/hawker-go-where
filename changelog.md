@@ -1,3 +1,11 @@
+## 2026-12-14
+
+
+🔵 **Changed**: 95 Sims Place Blk 49 (Sims Vista Market and Food Centre):
+  - other_works_startdate: `8/12/2025` -> `14/12/2026`
+  - other_works_enddate: `10/12/2025` -> `16/12/2026`
+  - remarks_other_works: `Cleaning` -> `nil`
+
 ## 2026-11-27
 
 
