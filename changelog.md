@@ -1,3 +1,1277 @@
+## 2026-12-18
+
+
+🔵 **Changed**: 1 Adam Road Food Centre:
+  - q1_cleaningstartdate: `30/3/2026` -> `15/03/2027`
+  - q1_cleaningenddate: `31/3/2026` -> `15/03/2027`
+  - q2_cleaningstartdate: `8/6/2026` -> `14/06/2027`
+  - q2_cleaningenddate: `8/6/2026` -> `14/06/2027`
+  - q3_cleaningstartdate: `7/9/2026` -> `06/09/2027`
+  - q3_cleaningenddate: `7/9/2026` -> `06/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 2 Aljunied Ave 2 Blk 117 (Blk 117 Aljunied Market and Food Centre):
+  - q1_cleaningstartdate: `9/3/2026` -> `15/03/2027`
+  - q1_cleaningenddate: `10/3/2026` -> `16/03/2027`
+  - q2_cleaningstartdate: `8/6/2026` -> `14/06/2027`
+  - q2_cleaningenddate: `9/6/2026` -> `15/06/2027`
+  - q3_cleaningstartdate: `14/9/2026` -> `06/09/2027`
+  - q3_cleaningenddate: `17/9/2026` -> `09/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 3 Amoy Street Food Centre (Telok Ayer Food Centre):
+  - q1_cleaningstartdate: `28/2/2026` -> `13/02/2027`
+  - q1_cleaningenddate: `28/2/2026` -> `13/02/2027`
+  - q2_cleaningstartdate: `30/5/2026` -> `29/05/2027`
+  - q2_cleaningenddate: `30/5/2026` -> `29/05/2027`
+  - q3_cleaningstartdate: `19/9/2026` -> `18/09/2027`
+  - q3_cleaningenddate: `19/9/2026` -> `18/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 4 Anchorvale Village Hawker Centre:
+  - q1_cleaningstartdate: `16/3/2026` -> `15/03/2027`
+  - q1_cleaningenddate: `17/3/2026` -> `16/03/2027`
+  - q2_cleaningstartdate: `15/6/2026` -> `14/06/2027`
+  - q2_cleaningenddate: `17/6/2026` -> `16/06/2027`
+  - q3_cleaningstartdate: `14/9/2026` -> `13/09/2027`
+  - q3_cleaningenddate: `15/9/2026` -> `14/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 5 Ang Mo Kio Ave 1 Blk 226D (Kebun Baru Market and Food Centre):
+  - q1_cleaningstartdate: `9/3/2026` -> `15/03/2027`
+  - q1_cleaningenddate: `11/3/2026` -> `17/03/2027`
+  - q2_cleaningstartdate: `1/6/2026` -> `21/06/2027`
+  - q2_cleaningenddate: `2/6/2026` -> `22/06/2027`
+  - q3_cleaningstartdate: `14/9/2026` -> `20/09/2027`
+  - q3_cleaningenddate: `15/9/2026` -> `21/09/2027`
+  - other_works_startdate: `1/4/2024` -> `TBC`
+  - other_works_enddate: `31/5/2024` -> `TBC`
+  - remarks_other_works: `Repairs and Redecoration` -> `nil`
+
+🔵 **Changed**: 6 Ang Mo Kio Ave 1 Blk 341 (Teck Ghee Court):
+  - q1_cleaningstartdate: `12/1/2026` -> `15/02/2027`
+  - q1_cleaningenddate: `13/1/2026` -> `16/02/2027`
+  - q2_cleaningstartdate: `4/5/2026` -> `10/05/2027`
+  - q2_cleaningenddate: `5/5/2026` -> `11/05/2027`
+  - q3_cleaningstartdate: `3/8/2026` -> `23/08/2027`
+  - q3_cleaningenddate: `4/8/2026` -> `24/08/2027`
+  - other_works_startdate: `2/5/2025` -> `TBC`
+  - other_works_enddate: `30/6/2025` -> `TBC`
+  - remarks_other_works: `Repairs and Redecoration` -> `nil`
+
+🔵 **Changed**: 7 Ang Mo Kio Ave 10 Blk 409 (Teck Ghee Square):
+  - q1_cleaningstartdate: `9/3/2026` -> `15/03/2027`
+  - q1_cleaningenddate: `10/3/2026` -> `16/03/2027`
+  - q2_cleaningstartdate: `TBC` -> `07/06/2027`
+  - q2_cleaningenddate: `TBC` -> `08/06/2027`
+  - q3_cleaningstartdate: `TBC` -> `06/09/2027`
+  - q3_cleaningenddate: `TBC` -> `07/09/2027`
+  - other_works_startdate: `8/6/2026` -> `TBC`
+  - other_works_enddate: `7/8/2026` -> `TBC`
+  - remarks_other_works: `Repairs and Redecoration` -> `nil`
+
+🔵 **Changed**: 8 Ang Mo Kio Ave 10 Blk 453A (Chong Boon Market and Food Centre):
+  - q1_cleaningstartdate: `12/1/2026` -> `22/02/2027`
+  - q1_cleaningenddate: `13/1/2026` -> `23/02/2027`
+  - q2_cleaningstartdate: `25/5/2026` -> `24/05/2027`
+  - q2_cleaningenddate: `26/5/2026` -> `25/05/2027`
+  - q3_cleaningstartdate: `17/8/2026` -> `23/08/2027`
+  - q3_cleaningenddate: `18/8/2026` -> `24/08/2027`
+  - other_works_startdate: `4/3/2024` -> `TBC`
+  - other_works_enddate: `23/5/2024` -> `TBC`
+  - remarks_other_works: `Repairs and Redecoration` -> `nil`
+
+🔵 **Changed**: 9 Ang Mo Kio Ave 10 Blk 527 (Cheng San Market and Cooked Food Centre):
+  - q1_cleaningstartdate: `23/3/2026` -> `15/03/2027`
+  - q1_cleaningenddate: `24/3/2026` -> `17/03/2027`
+  - q2_cleaningstartdate: `1/6/2026` -> `21/06/2027`
+  - q2_cleaningenddate: `5/6/2026` -> `23/06/2027`
+  - q3_cleaningstartdate: `28/9/2026` -> `06/09/2027`
+  - q3_cleaningenddate: `29/9/2026` -> `08/09/2027`
+  - other_works_startdate: `3/6/2024` -> `TBC`
+  - other_works_enddate: `24/10/2024` -> `TBC`
+  - remarks_other_works: `Repairs and Redecoration and Hawker Centres Transformation Programme ` -> `nil`
+
+🔵 **Changed**: 10 Ang Mo Kio Ave 4 Blk 160/162 (Mayflower Market):
+  - q1_cleaningstartdate: `9/3/2026` -> `22/02/2027`
+  - q1_cleaningenddate: `9/3/2026` -> `22/02/2027`
+  - q2_cleaningstartdate: `11/5/2026` -> `10/05/2027`
+  - q2_cleaningenddate: `11/5/2026` -> `10/05/2027`
+  - q3_cleaningstartdate: `3/8/2026` -> `23/08/2027`
+  - q3_cleaningenddate: `3/8/2026` -> `23/08/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 11 Ang Mo Kio Ave 4 Blk 628 (Ang Mo Kio 628 Market):
+  - q1_cleaningstartdate: `TBC` -> `29/03/2027`
+  - q1_cleaningenddate: `TBC` -> `31/03/2027`
+  - q2_cleaningstartdate: `2/6/2026` -> `14/06/2027`
+  - q2_cleaningenddate: `4/6/2026` -> `16/06/2027`
+  - q3_cleaningstartdate: `14/9/2026` -> `20/09/2027`
+  - q3_cleaningenddate: `16/9/2026` -> `22/09/2027`
+  - other_works_startdate: `22/9/2025` -> `TBC`
+  - other_works_enddate: `15/12/2025` -> `TBC`
+  - remarks_other_works: `Repairs and Redecoration` -> `nil`
+
+🔵 **Changed**: 12 Ang Mo Kio Ave 6 Blk 724 (Blk 724 Ang Mo Kio Market):
+  - q1_cleaningstartdate: `23/3/2026` -> `15/03/2027`
+  - q1_cleaningenddate: `26/3/2026` -> `18/03/2027`
+  - q2_cleaningstartdate: `8/6/2026` -> `21/06/2027`
+  - q2_cleaningenddate: `9/6/2026` -> `22/06/2027`
+  - q3_cleaningstartdate: `7/9/2026` -> `06/09/2027`
+  - q3_cleaningenddate: `8/9/2026` -> `07/09/2027`
+  - other_works_startdate: `28/6/2024` -> `TBC`
+  - other_works_enddate: `30/6/2024` -> `TBC`
+  - remarks_other_works: `Urgent repair work to be carried out by Ang Mo Kio Town Council.` -> `nil`
+
+🔵 **Changed**: 13 Ang Mo Kio Street 22 Blk 226H (Kebun Baru Food Centre):
+  - q1_cleaningstartdate: `9/3/2026` -> `15/03/2027`
+  - q1_cleaningenddate: `11/3/2026` -> `17/03/2027`
+  - q2_cleaningstartdate: `1/6/2026` -> `21/06/2027`
+  - q2_cleaningenddate: `2/6/2026` -> `22/06/2027`
+  - q3_cleaningstartdate: `14/9/2026` -> `20/09/2027`
+  - q3_cleaningenddate: `15/9/2026` -> `21/09/2027`
+  - other_works_startdate: `1/4/2024` -> `TBC`
+  - other_works_enddate: `31/5/2024` -> `TBC`
+  - remarks_other_works: `Repairs and Redecoration` -> `nil`
+
+🔵 **Changed**: 14 Bedok Food Centre:
+  - q1_cleaningstartdate: `16/3/2026` -> `08/03/2027`
+  - q1_cleaningenddate: `16/3/2026` -> `08/03/2027`
+  - q2_cleaningstartdate: `15/6/2026` -> `31/05/2027`
+  - q2_cleaningenddate: `15/6/2026` -> `31/05/2027`
+  - q3_cleaningstartdate: `7/9/2026` -> `13/09/2027`
+  - q3_cleaningenddate: `7/9/2026` -> `13/09/2027`
+  - other_works_startdate: `2/9/2024` -> `TBC`
+  - other_works_enddate: `1/12/2024` -> `TBC`
+  - remarks_other_works: `Repairs and Redecoration` -> `nil`
+
+🔵 **Changed**: 15 Bedok North Street 1 Blk 216:
+  - q1_cleaningstartdate: `23/3/2026` -> `01/03/2027`
+  - q1_cleaningenddate: `24/3/2026` -> `02/03/2027`
+  - q2_cleaningstartdate: `18/5/2026` -> `14/06/2027`
+  - q2_cleaningenddate: `19/5/2026` -> `15/06/2027`
+  - q3_cleaningstartdate: `14/9/2026` -> `20/09/2027`
+  - q3_cleaningenddate: `15/9/2026` -> `21/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 16 Bedok North Street 3 Blk 511 (Kaki Bukit 511 Market and Food Centre):
+  - q1_cleaningstartdate: `23/3/2026` -> `15/03/2027`
+  - q1_cleaningenddate: `23/3/2026` -> `15/03/2027`
+  - q2_cleaningstartdate: `8/6/2026` -> `07/06/2027`
+  - q2_cleaningenddate: `12/6/2026` -> `11/06/2027`
+  - q3_cleaningstartdate: `21/9/2026` -> `06/09/2027`
+  - q3_cleaningenddate: `21/9/2026` -> `06/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 17 Bedok North Street 3 Blk 538:
+  - q1_cleaningstartdate: `16/3/2026` -> `29/03/2027`
+  - q1_cleaningenddate: `16/3/2026` -> `29/03/2027`
+  - q2_cleaningstartdate: `1/6/2026` -> `14/06/2027`
+  - q2_cleaningenddate: `1/6/2026` -> `18/06/2027`
+  - q3_cleaningstartdate: `7/9/2026` -> `27/09/2027`
+  - q3_cleaningenddate: `7/9/2026` -> `27/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 18 Bedok North Street 4 Blk 85 (85 Fengshan Centre):
+  - q1_cleaningstartdate: `9/3/2026` -> `22/02/2027`
+  - q1_cleaningenddate: `10/3/2026` -> `23/02/2027`
+  - q2_cleaningstartdate: `18/5/2026` -> `03/05/2027`
+  - q2_cleaningenddate: `19/5/2026` -> `04/05/2027`
+  - q3_cleaningstartdate: `28/9/2026` -> `26/07/2027`
+  - q3_cleaningenddate: `2/10/2026` -> `27/07/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 19 Bedok Reservoir Road Blk 630:
+  - q1_cleaningstartdate: `9/3/2026` -> `01/03/2027`
+  - q1_cleaningenddate: `9/3/2026` -> `02/03/2027`
+  - q2_cleaningstartdate: `22/6/2026` -> `21/06/2027`
+  - q2_cleaningenddate: `22/6/2026` -> `22/06/2027`
+  - q3_cleaningstartdate: `28/9/2026` -> `20/09/2027`
+  - q3_cleaningenddate: `2/10/2026` -> `24/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 20 Bedok South Road Blk 16:
+  - q1_cleaningstartdate: `9/3/2026` -> `01/03/2027`
+  - q1_cleaningenddate: `9/3/2026` -> `01/03/2027`
+  - q2_cleaningstartdate: `22/6/2026` -> `28/06/2027`
+  - q2_cleaningenddate: `22/6/2026` -> `28/06/2027`
+  - q3_cleaningstartdate: `21/9/2026` -> `27/09/2027`
+  - q3_cleaningenddate: `21/9/2026` -> `27/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 21 Bendemeer Road Blk 29 (Bendemeer Market and Food Centre):
+  - q1_cleaningstartdate: `16/3/2026` -> `29/03/2027`
+  - q1_cleaningenddate: `17/3/2026` -> `30/03/2027`
+  - q2_cleaningstartdate: `8/6/2026` -> `28/06/2027`
+  - q2_cleaningenddate: `9/6/2026` -> `29/06/2027`
+  - q3_cleaningstartdate: `7/9/2026` -> `06/09/2027`
+  - q3_cleaningenddate: `8/9/2026` -> `07/09/2027`
+  - other_works_startdate: `1/8/2025` -> `TBC`
+  - other_works_enddate: `3/8/2025` -> `TBC`
+  - remarks_other_works: `Only Cooked Food Section is closed for Gas Works.  Market is open and business as usual. ` -> `nil`
+
+🔵 **Changed**: 22 Beo Crescent Market:
+  - q1_cleaningstartdate: `9/3/2026` -> `15/03/2027`
+  - q1_cleaningenddate: `10/3/2026` -> `16/03/2027`
+  - q2_cleaningstartdate: `22/6/2026` -> `14/06/2027`
+  - q2_cleaningenddate: `23/6/2026` -> `15/06/2027`
+  - q3_cleaningstartdate: `28/9/2026` -> `20/09/2027`
+  - q3_cleaningenddate: `30/9/2026` -> `21/09/2027`
+  - other_works_startdate: `13/5/2024` -> `TBC`
+  - other_works_enddate: `12/8/2024` -> `TBC`
+  - remarks_other_works: `Repairs and Redecoration` -> `nil`
+
+🔵 **Changed**: 23 Berseh Food Centre:
+  - q1_cleaningstartdate: `9/3/2026` -> `29/03/2027`
+  - q1_cleaningenddate: `10/3/2026` -> `30/03/2027`
+  - q2_cleaningstartdate: `8/6/2026` -> `28/06/2027`
+  - q2_cleaningenddate: `9/6/2026` -> `29/06/2027`
+  - q3_cleaningstartdate: `21/9/2026` -> `27/09/2027`
+  - q3_cleaningenddate: `22/9/2026` -> `28/09/2027`
+  - other_works_startdate: `29/9/2025` -> `TBC`
+  - other_works_enddate: `28/12/2025` -> `TBC`
+  - remarks_other_works: `Repairs and Redecoration` -> `nil`
+
+🔵 **Changed**: 24 Boon Lay Place Blk 221A/B (Boon Lay Place Market and Food Village):
+  - q1_cleaningstartdate: `23/3/2026` -> `29/03/2027`
+  - q1_cleaningenddate: `24/3/2026` -> `30/03/2027`
+  - q2_cleaningstartdate: `22/6/2026` -> `28/06/2027`
+  - q2_cleaningenddate: `23/6/2026` -> `29/06/2027`
+  - q3_cleaningstartdate: `21/9/2026` -> `20/09/2027`
+  - q3_cleaningenddate: `22/9/2026` -> `23/09/2027`
+  - other_works_startdate: `22/9/2025` -> `TBC`
+  - other_works_enddate: `21/12/2025` -> `TBC`
+  - remarks_other_works: `Repairs and Redecoration` -> `nil`
+
+🔵 **Changed**: 25 Buangkok Hawker Centre:
+  - q1_cleaningstartdate: `3/2/2026` -> `22/02/2027`
+  - q1_cleaningenddate: `4/2/2026` -> `23/02/2027`
+  - q2_cleaningstartdate: `11/5/2026` -> `24/05/2027`
+  - q2_cleaningenddate: `12/5/2026` -> `25/05/2027`
+  - q3_cleaningstartdate: `3/8/2026` -> `23/08/2027`
+  - q3_cleaningenddate: `4/8/2026` -> `24/08/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 26 Buffalo Road Blk 665 (Tekka Centre/Zhu Jiao Market):
+  - q1_cleaningstartdate: `30/3/2026` -> `15/03/2027`
+  - q1_cleaningenddate: `31/3/2026` -> `16/03/2027`
+  - q2_cleaningstartdate: `22/6/2026` -> `21/06/2027`
+  - q2_cleaningenddate: `24/6/2026` -> `23/06/2027`
+  - q3_cleaningstartdate: `21/9/2026` -> `13/09/2027`
+  - q3_cleaningenddate: `22/9/2026` -> `14/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 27 Bukit Batok West Hawker Centre:
+  - q1_cleaningstartdate: `16/3/2026` -> `01/03/2027`
+  - q1_cleaningenddate: `17/3/2026` -> `02/03/2027`
+  - q2_cleaningstartdate: `22/6/2026` -> `07/06/2027`
+  - q2_cleaningenddate: `23/6/2026` -> `08/06/2027`
+  - q3_cleaningstartdate: `21/9/2026` -> `13/09/2027`
+  - q3_cleaningenddate: `22/9/2026` -> `14/09/2027`
+  - other_works_startdate: `17/3/2025` -> `TBC`
+  - other_works_enddate: `18/3/2025` -> `TBC`
+  - remarks_other_works: `This hawker centre will commence its operations on 19 Mar 2025.` -> `nil`
+
+🔵 **Changed**: 28 Bukit Canberra Hawker Centre:
+  - q1_cleaningstartdate: `16/3/2026` -> `15/03/2027`
+  - q1_cleaningenddate: `17/3/2026` -> `16/03/2027`
+  - q2_cleaningstartdate: `1/6/2026` -> `14/06/2027`
+  - q2_cleaningenddate: `2/6/2026` -> `15/06/2027`
+  - q3_cleaningstartdate: `7/9/2026` -> `06/09/2027`
+  - q3_cleaningenddate: `8/9/2026` -> `07/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 29 Bukit Merah Central Blk 163 (Bukit Merah Central Food Centre):
+  - q1_cleaningstartdate: `28/3/2026` -> `13/03/2027`
+  - q1_cleaningenddate: `29/3/2026` -> `14/03/2027`
+  - q2_cleaningstartdate: `13/6/2026` -> `12/06/2027`
+  - q2_cleaningenddate: `14/6/2026` -> `13/06/2027`
+  - q3_cleaningstartdate: `5/9/2026` -> `04/09/2027`
+  - q3_cleaningenddate: `6/9/2026` -> `05/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 30 Bukit Merah Lane 1 Blk 120 (Alexandra Village Food Centre):
+  - q1_cleaningstartdate: `2/3/2026` -> `15/03/2027`
+  - q1_cleaningenddate: `2/3/2026` -> `16/03/2027`
+  - q2_cleaningstartdate: `22/6/2026` -> `31/05/2027`
+  - q2_cleaningenddate: `22/6/2026` -> `01/06/2027`
+  - q3_cleaningstartdate: `14/9/2026` -> `30/08/2027`
+  - q3_cleaningenddate: `14/9/2026` -> `31/08/2027`
+  - other_works_startdate: `1/4/2025` -> `TBC`
+  - other_works_enddate: `30/6/2025` -> `TBC`
+  - remarks_other_works: `Repairs and Redecoration` -> `nil`
+
+🔵 **Changed**: 31 Bukit Merah View Blk 115 (Blk 115 Bukit Merah View Market and Food Centre):
+  - q1_cleaningstartdate: `23/3/2026` -> `01/03/2027`
+  - q1_cleaningenddate: `24/3/2026` -> `02/03/2027`
+  - q2_cleaningstartdate: `1/6/2026` -> `14/06/2027`
+  - q2_cleaningenddate: `2/6/2026` -> `15/06/2027`
+  - q3_cleaningstartdate: `3/8/2026` -> `06/09/2027`
+  - q3_cleaningenddate: `4/8/2026` -> `07/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 32 Bukit Panjang Hawker Centre and Market:
+  - q1_cleaningstartdate: `9/3/2026` -> `01/03/2027`
+  - q1_cleaningenddate: `10/3/2026` -> `02/03/2027`
+  - q2_cleaningstartdate: `8/6/2026` -> `07/06/2027`
+  - q2_cleaningenddate: `9/6/2026` -> `08/06/2027`
+  - q3_cleaningstartdate: `7/9/2026` -> `06/09/2027`
+  - q3_cleaningenddate: `9/9/2026` -> `08/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 34 Cambridge Road Blk 41A (Pek Kio Market and Food Centre):
+  - q1_cleaningstartdate: `16/3/2026` -> `29/03/2027`
+  - q1_cleaningenddate: `16/3/2026` -> `29/03/2027`
+  - q2_cleaningstartdate: `15/6/2026` -> `14/06/2027`
+  - q2_cleaningenddate: `16/6/2026` -> `15/06/2027`
+  - q3_cleaningstartdate: `14/9/2026` -> `20/09/2027`
+  - q3_cleaningenddate: `14/9/2026` -> `20/09/2027`
+  - other_works_startdate: `18/11/2024` -> `TBC`
+  - other_works_enddate: `17/12/2024` -> `TBC`
+  - remarks_other_works: `Repairs and Redecoration` -> `nil`
+
+🔵 **Changed**: 35 Changi Village Blk 2 and 3:
+  - q1_cleaningstartdate: `5/1/2026` -> `11/01/2027`
+  - q1_cleaningenddate: `7/1/2026` -> `13/01/2027`
+  - q2_cleaningstartdate: `6/4/2026` -> `05/04/2027`
+  - q2_cleaningenddate: `8/4/2026` -> `07/04/2027`
+  - q3_cleaningstartdate: `6/7/2026` -> `05/07/2027`
+  - q3_cleaningenddate: `8/7/2026` -> `07/07/2027`
+  - other_works_startdate: `1/10/2026` -> `TBC`
+  - other_works_enddate: `15/10/2026` -> `TBC`
+  - remarks_other_works: `Repairs and Redecoration` -> `nil`
+
+🔵 **Changed**: 36 Chomp Chomp Food Centre:
+  - q1_cleaningstartdate: `30/3/2026` -> `29/03/2027`
+  - q1_cleaningenddate: `30/3/2026` -> `29/03/2027`
+  - q2_cleaningstartdate: `22/6/2026` -> `28/06/2027`
+  - q2_cleaningenddate: `24/6/2026` -> `30/06/2027`
+  - q3_cleaningstartdate: `28/9/2026` -> `27/09/2027`
+  - q3_cleaningenddate: `28/9/2026` -> `27/09/2027`
+  - other_works_startdate: `27/10/2025` -> `TBC`
+  - other_works_enddate: `26/1/2026` -> `TBC`
+  - remarks_other_works: `Repairs and Redecoration` -> `nil`
+
+🔵 **Changed**: 37 Ci Yuan Hawker Centre:
+  - q1_cleaningstartdate: `9/3/2026` -> `15/03/2027`
+  - q1_cleaningenddate: `10/3/2026` -> `16/03/2027`
+  - q2_cleaningstartdate: `8/6/2026` -> `14/06/2027`
+  - q2_cleaningenddate: `9/6/2026` -> `15/06/2027`
+  - q3_cleaningstartdate: `14/9/2026` -> `06/09/2027`
+  - q3_cleaningenddate: `15/9/2026` -> `07/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 38 Circuit Road Blk 79/79A:
+  - q1_cleaningstartdate: `30/3/2026` -> `01/03/2027`
+  - q1_cleaningenddate: `31/3/2026` -> `02/03/2027`
+  - remarks_q1: `Blk 79 closed on 30/3/2026, Blk 79A closed on 31/3/2026.` -> `Blk 79A, Blk 79 will close from 1/3/2027 to 2/3/2027`
+  - q2_cleaningstartdate: `22/6/2026` -> `07/06/2027`
+  - q2_cleaningenddate: `23/6/2026` -> `08/06/2027`
+  - remarks_q2: `Both closed from 22 June to 23 June 2026` -> `Blk 79 closed on 7/6/2027; Blk 79A closed on 8/6/2027`
+  - q3_cleaningstartdate: `28/9/2026` -> `13/09/2027`
+  - q3_cleaningenddate: `29/9/2026` -> `14/09/2027`
+  - remarks_q3: `Blk 79 closed on 28/9/2026, Blk 79A closed on 29/9/2026.` -> `Blk 79, Blk 79A will close from 13/9/2027 to 14/9/2027`
+  - other_works_startdate: `1/10/2025` -> `TBC`
+  - other_works_enddate: `31/12/2025` -> `TBC`
+  - remarks_other_works: `Repairs and Redecoration` -> `nil`
+
+🔵 **Changed**: 39 Circuit Road Blk 80 (80 Circuit Road Market and Food Centre):
+  - q1_cleaningstartdate: `16/2/2026` -> `22/02/2027`
+  - q1_cleaningenddate: `16/2/2026` -> `22/02/2027`
+  - q2_cleaningstartdate: `11/5/2026` -> `24/05/2027`
+  - q2_cleaningenddate: `11/5/2026` -> `25/05/2027`
+  - q3_cleaningstartdate: `10/8/2026` -> `23/08/2027`
+  - q3_cleaningenddate: `11/8/2026` -> `23/08/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 40 Circuit Road Blk 89:
+  - q1_cleaningstartdate: `23/3/2026` -> `29/03/2027`
+  - q1_cleaningenddate: `23/3/2026` -> `29/03/2027`
+  - q2_cleaningstartdate: `1/6/2026` -> `28/06/2027`
+  - q2_cleaningenddate: `1/6/2026` -> `28/06/2027`
+  - q3_cleaningstartdate: `21/9/2026` -> `20/09/2027`
+  - q3_cleaningenddate: `22/9/2026` -> `21/09/2027`
+  - other_works_startdate: `1/4/2024` -> `TBC`
+  - other_works_enddate: `30/6/2024` -> `TBC`
+  - remarks_other_works: `Repairs and Redecoration` -> `nil`
+
+🔵 **Changed**: 41 Clementi Ave 2 Blk 353 (Clementi Ave 2 Market/Cooked Food Centre):
+  - q1_cleaningstartdate: `9/3/2026` -> `01/03/2027`
+  - q1_cleaningenddate: `10/3/2026` -> `02/03/2027`
+  - q2_cleaningstartdate: `8/6/2026` -> `31/05/2027`
+  - q2_cleaningenddate: `9/6/2026` -> `01/06/2027`
+  - q3_cleaningstartdate: `14/9/2026` -> `06/09/2027`
+  - q3_cleaningenddate: `15/9/2026` -> `07/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 42 Clementi Ave 3 Blk 448:
+  - q1_cleaningstartdate: `TBC` -> `15/03/2027`
+  - q1_cleaningenddate: `TBC` -> `16/03/2027`
+  - q2_cleaningstartdate: `TBC` -> `07/06/2027`
+  - q2_cleaningenddate: `TBC` -> `08/06/2027`
+  - q3_cleaningstartdate: `28/9/2026` -> `20/09/2027`
+  - q3_cleaningenddate: `29/9/2026` -> `21/09/2027`
+  - other_works_startdate: `30/3/2026` -> `TBC`
+  - other_works_enddate: `28/6/2026` -> `TBC`
+  - remarks_other_works: `Repairs and Redecoration` -> `nil`
+
+🔵 **Changed**: 43 Clementi West Street 2 Blk 726:
+  - q1_cleaningstartdate: `9/3/2026` -> `29/03/2027`
+  - q1_cleaningenddate: `10/3/2026` -> `30/03/2027`
+  - q2_cleaningstartdate: `22/6/2026` -> `21/06/2027`
+  - q2_cleaningenddate: `23/6/2026` -> `22/06/2027`
+  - q3_cleaningstartdate: `TBC` -> `20/09/2027`
+  - q3_cleaningenddate: `TBC` -> `23/09/2027`
+  - other_works_startdate: `14/9/2026` -> `TBC`
+  - other_works_enddate: `27/12/2026` -> `TBC`
+  - remarks_other_works: `Repairs and Redecoration` -> `nil`
+
+🔵 **Changed**: 44 Commonwealth Crescent Market:
+  - q1_cleaningstartdate: `16/3/2026` -> `15/03/2027`
+  - q1_cleaningenddate: `16/3/2026` -> `15/03/2027`
+  - q2_cleaningstartdate: `8/6/2026` -> `14/06/2027`
+  - q2_cleaningenddate: `8/6/2026` -> `14/06/2027`
+  - q3_cleaningstartdate: `7/9/2026` -> `06/09/2027`
+  - q3_cleaningenddate: `7/9/2026` -> `06/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 45 Dunman Food Centre:
+  - q1_cleaningstartdate: `19/2/2026` -> `08/02/2027`
+  - q1_cleaningenddate: `20/2/2026` -> `09/02/2027`
+  - q2_cleaningstartdate: `15/6/2026` -> `14/06/2027`
+  - q2_cleaningenddate: `15/6/2026` -> `14/06/2027`
+  - q3_cleaningstartdate: `31/8/2026` -> `16/08/2027`
+  - q3_cleaningenddate: `31/8/2026` -> `16/08/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 46 East Coast Lagoon Food Village:
+  - q1_cleaningstartdate: `12/1/2026` -> `11/01/2027`
+  - q1_cleaningenddate: `13/1/2026` -> `12/01/2027`
+  - q2_cleaningstartdate: `13/4/2026` -> `19/04/2027`
+  - q2_cleaningenddate: `14/4/2026` -> `20/04/2027`
+  - q3_cleaningstartdate: `13/7/2026` -> `19/07/2027`
+  - q3_cleaningenddate: `14/7/2026` -> `20/07/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 47 Empress Road Blk 7 (Empress Road Market and Food Centre):
+  - q1_cleaningstartdate: `23/3/2026` -> `08/03/2027`
+  - q1_cleaningenddate: `23/3/2026` -> `08/03/2027`
+  - q2_cleaningstartdate: `22/6/2026` -> `21/06/2027`
+  - q2_cleaningenddate: `22/6/2026` -> `21/06/2027`
+  - q3_cleaningstartdate: `14/9/2026` -> `20/09/2027`
+  - q3_cleaningenddate: `14/9/2026` -> `20/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 48 Eunos Crescent Blk 4A:
+  - q1_cleaningstartdate: `30/3/2026` -> `15/03/2027`
+  - q1_cleaningenddate: `31/3/2026` -> `16/03/2027`
+  - q2_cleaningstartdate: `1/6/2026` -> `21/06/2027`
+  - q2_cleaningenddate: `3/6/2026` -> `23/06/2027`
+  - q3_cleaningstartdate: `14/9/2026` -> `20/09/2027`
+  - q3_cleaningenddate: `15/9/2026` -> `21/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 49 Fernvale Hawker Centre and Market:
+  - q1_cleaningstartdate: `9/3/2026` -> `22/03/2027`
+  - q1_cleaningenddate: `10/3/2026` -> `23/03/2027`
+  - q2_cleaningstartdate: `29/6/2026` -> `21/06/2027`
+  - q2_cleaningenddate: `30/6/2026` -> `22/06/2027`
+  - q3_cleaningstartdate: `21/9/2026` -> `20/09/2027`
+  - q3_cleaningenddate: `22/9/2026` -> `21/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 50 Geylang Bahru Blk 69 (Blk 69 Geylang Bahru Market and Food Centre):
+  - q1_cleaningstartdate: `9/3/2026` -> `22/02/2027`
+  - q1_cleaningenddate: `10/3/2026` -> `23/02/2027`
+  - q2_cleaningstartdate: `11/5/2026` -> `TBC`
+  - q2_cleaningenddate: `12/5/2026` -> `TBC`
+  - q3_cleaningstartdate: `3/8/2026` -> `TBC`
+  - q3_cleaningenddate: `4/8/2026` -> `TBC`
+  - other_works_startdate: `NA` -> `17/04/2027`
+  - other_works_enddate: `NA` -> `18/07/2027`
+  - remarks_other_works: `nil` -> `R&R from 17/4/2027 to 18/7/2027`
+
+🔵 **Changed**: 51 Geylang Serai Market:
+  - q1_cleaningstartdate: `23/3/2026` -> `10/03/2027`
+  - q1_cleaningenddate: `25/3/2026` -> `12/03/2027`
+  - q2_cleaningstartdate: `22/6/2026` -> `07/06/2027`
+  - q2_cleaningenddate: `25/6/2026` -> `09/06/2027`
+  - q3_cleaningstartdate: `7/9/2026` -> `06/09/2027`
+  - q3_cleaningenddate: `9/9/2026` -> `08/09/2027`
+  - other_works_startdate: `29/7/2024` -> `TBC`
+  - other_works_enddate: `31/10/2024` -> `TBC`
+  - remarks_other_works: `Repairs and Redecoration and Hawker Centres Transformation Programme ` -> `nil`
+
+🔵 **Changed**: 52 Ghim Moh Road Blk 20:
+  - q1_cleaningstartdate: `16/3/2026` -> `15/03/2027`
+  - q1_cleaningenddate: `17/3/2026` -> `16/03/2027`
+  - q2_cleaningstartdate: `8/6/2026` -> `07/06/2027`
+  - q2_cleaningenddate: `9/6/2026` -> `08/06/2027`
+  - q3_cleaningstartdate: `7/9/2026` -> `06/09/2027`
+  - q3_cleaningenddate: `8/9/2026` -> `07/09/2027`
+  - other_works_startdate: `1/3/2024` -> `TBC`
+  - other_works_enddate: `10/5/2024` -> `TBC`
+  - remarks_other_works: `Repairs and Redecoration` -> `nil`
+
+🔵 **Changed**: 53 Golden Mile Food Centre:
+  - q1_cleaningstartdate: `19/1/2026` -> `18/01/2027`
+  - q1_cleaningenddate: `20/1/2026` -> `19/01/2027`
+  - q2_cleaningstartdate: `20/4/2026` -> `19/04/2027`
+  - q2_cleaningenddate: `21/4/2026` -> `20/04/2027`
+  - q3_cleaningstartdate: `13/7/2026` -> `19/07/2027`
+  - q3_cleaningenddate: `14/7/2026` -> `20/07/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 54 Haig Road Blk 13/14 (Haig Road Market and Cooked Food Centre):
+  - q1_cleaningstartdate: `TBC` -> `17/03/2027`
+  - q1_cleaningenddate: `TBC` -> `19/03/2027`
+  - q2_cleaningstartdate: `20/4/2026` -> `14/06/2027`
+  - q2_cleaningenddate: `22/4/2026` -> `16/06/2027`
+  - remarks_q2: `Blk 13 closed on 20/4/2026, Blk 14 closed from 21/4 to 22/4/2026` -> `nil`
+  - q3_cleaningstartdate: `6/7/2026` -> `TBC`
+  - q3_cleaningenddate: `8/7/2026` -> `TBC`
+  - remarks_q3: `Blk 13 closed on 6/7/2026, Blk 14 closed from 7/7 to 8/7/2026.` -> `nil`
+  - other_works_startdate: `22/9/2025` -> `TBC`
+  - other_works_enddate: `22/12/2025` -> `TBC`
+  - remarks_other_works: `Repairs and Redecoration` -> `nil`
+
+🔵 **Changed**: 55 Havelock Road Blk 22A/B (Havelock Road Cooked Food Centre):
+  - q1_cleaningstartdate: `2/3/2026` -> `08/03/2027`
+  - q1_cleaningenddate: `2/3/2026` -> `08/03/2027`
+  - q2_cleaningstartdate: `1/6/2026` -> `07/06/2027`
+  - q2_cleaningenddate: `1/6/2026` -> `07/06/2027`
+  - q3_cleaningstartdate: `7/9/2026` -> `13/09/2027`
+  - q3_cleaningenddate: `7/9/2026` -> `13/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 56 Holland Drive Blk 44 (Holland Drive Market and Food Centre):
+  - q1_cleaningstartdate: `9/3/2026` -> `22/02/2027`
+  - q1_cleaningenddate: `10/3/2026` -> `23/02/2027`
+  - q2_cleaningstartdate: `22/6/2026` -> `14/06/2027`
+  - q2_cleaningenddate: `25/6/2026` -> `16/06/2027`
+  - q3_cleaningstartdate: `14/9/2026` -> `20/09/2027`
+  - q3_cleaningenddate: `15/9/2026` -> `21/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 57 Holland Village Market and Food Centre:
+  - q1_cleaningstartdate: `23/3/2026` -> `22/03/2027`
+  - q1_cleaningenddate: `23/3/2026` -> `22/03/2027`
+  - q2_cleaningstartdate: `1/6/2026` -> `21/06/2027`
+  - q2_cleaningenddate: `3/6/2026` -> `22/06/2027`
+  - q3_cleaningstartdate: `21/9/2026` -> `13/09/2027`
+  - q3_cleaningenddate: `21/9/2026` -> `13/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 58 Hougang Ave 1 Blk 105 (Hougang 105 Hainanese Village Centre):
+  - q1_cleaningstartdate: `23/3/2026` -> `29/03/2027`
+  - q1_cleaningenddate: `25/3/2026` -> `31/03/2027`
+  - q2_cleaningstartdate: `22/6/2026` -> `21/06/2027`
+  - q2_cleaningenddate: `24/6/2026` -> `23/06/2027`
+  - q3_cleaningstartdate: `14/9/2026` -> `06/09/2027`
+  - q3_cleaningenddate: `16/9/2026` -> `08/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 59 Hougang Street 21 Blk 209 (Kovan Hougang Market and Food Centre):
+  - q1_cleaningstartdate: `9/3/2026` -> `22/02/2027`
+  - q1_cleaningenddate: `10/3/2026` -> `23/02/2027`
+  - q2_cleaningstartdate: `8/6/2026` -> `14/06/2027`
+  - q2_cleaningenddate: `9/6/2026` -> `15/06/2027`
+  - q3_cleaningstartdate: `21/9/2026` -> `20/09/2027`
+  - q3_cleaningenddate: `22/9/2026` -> `21/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 60 Jalan Batu Blk 4A (Blk 4A Jalan Batu Hawker Centre/Market):
+  - q1_cleaningstartdate: `9/3/2026` -> `29/03/2027`
+  - q1_cleaningenddate: `10/3/2026` -> `30/03/2027`
+  - q2_cleaningstartdate: `8/6/2026` -> `07/06/2027`
+  - q2_cleaningenddate: `9/6/2026` -> `08/06/2027`
+  - q3_cleaningstartdate: `7/9/2026` -> `06/09/2027`
+  - q3_cleaningenddate: `8/9/2026` -> `07/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 61 Jalan Bukit Merah Blk 112 (Blk 112 Jalan Bukit Merah Market and Food Centre):
+  - q1_cleaningstartdate: `12/1/2026` -> `04/01/2027`
+  - q1_cleaningenddate: `12/1/2026` -> `04/01/2027`
+  - q2_cleaningstartdate: `6/4/2026` -> `12/04/2027`
+  - q2_cleaningenddate: `6/4/2026` -> `12/04/2027`
+  - q3_cleaningstartdate: `6/7/2026` -> `05/07/2027`
+  - q3_cleaningenddate: `6/7/2026` -> `05/07/2027`
+  - other_works_startdate: `15/7/2025` -> `TBC`
+  - other_works_enddate: `14/9/2025` -> `TBC`
+  - remarks_other_works: `Repairs and Redecoration` -> `nil`
+
+🔵 **Changed**: 62 Jalan Bukit Merah Blk 6 (ABC Brickworks Market/Food Centre):
+  - q1_cleaningstartdate: `TBC` -> `29/03/2027`
+  - q1_cleaningenddate: `TBC` -> `30/03/2027`
+  - q2_cleaningstartdate: `TBC` -> `21/06/2027`
+  - q2_cleaningenddate: `TBC` -> `22/06/2027`
+  - q3_cleaningstartdate: `28/9/2026` -> `20/09/2027`
+  - q3_cleaningenddate: `29/9/2026` -> `21/09/2027`
+  - other_works_startdate: `9/4/2026` -> `TBC`
+  - other_works_enddate: `7/6/2026` -> `TBC`
+  - remarks_other_works: `Repairs and Redecoration` -> `nil`
+
+🔵 **Changed**: 63 Jalan Kukoh Blk 1 (Kukoh 21 Food Centre):
+  - q1_cleaningstartdate: `23/2/2026` -> `22/02/2027`
+  - q1_cleaningenddate: `23/2/2026` -> `22/02/2027`
+  - q2_cleaningstartdate: `11/5/2026` -> `17/05/2027`
+  - q2_cleaningenddate: `11/5/2026` -> `17/05/2027`
+  - q3_cleaningstartdate: `17/8/2026` -> `23/08/2027`
+  - q3_cleaningenddate: `17/8/2026` -> `23/08/2027`
+  - other_works_startdate: `3/3/2025` -> `TBC`
+  - other_works_enddate: `7/3/2025` -> `TBC`
+  - remarks_other_works: `Repairs and Redecoration` -> `nil`
+
+🔵 **Changed**: 64 Jurong East Ave 1 Blk 347 (Yuhua Market and Hawker Centre):
+  - q1_cleaningstartdate: `9/3/2026` -> `01/03/2027`
+  - q1_cleaningenddate: `10/3/2026` -> `02/03/2027`
+  - q2_cleaningstartdate: `8/6/2026` -> `14/06/2027`
+  - q2_cleaningenddate: `11/6/2026` -> `16/06/2027`
+  - q3_cleaningstartdate: `14/9/2026` -> `06/09/2027`
+  - q3_cleaningenddate: `15/9/2026` -> `07/09/2027`
+  - other_works_startdate: `15/4/2024` -> `TBC`
+  - other_works_enddate: `14/7/2024` -> `TBC`
+  - remarks_other_works: `Repairs and Redecoration` -> `nil`
+
+🔵 **Changed**: 65 Jurong East Street 24 Blk 254 (Yuhua Village Market and Food Centre):
+  - q1_cleaningstartdate: `23/3/2026` -> `29/03/2027`
+  - q1_cleaningenddate: `24/3/2026` -> `30/03/2027`
+  - q2_cleaningstartdate: `22/6/2026` -> `28/06/2027`
+  - q2_cleaningenddate: `26/6/2026` -> `30/06/2027`
+  - q3_cleaningstartdate: `7/9/2026` -> `20/09/2027`
+  - q3_cleaningenddate: `8/9/2026` -> `21/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 66 Jurong West Hawker Centre:
+  - q1_cleaningstartdate: `23/3/2026` -> `22/03/2027`
+  - q1_cleaningenddate: `25/3/2026` -> `24/03/2027`
+  - q2_cleaningstartdate: `22/6/2026` -> `21/06/2027`
+  - q2_cleaningenddate: `23/6/2026` -> `22/06/2027`
+  - q3_cleaningstartdate: `21/9/2026` -> `20/09/2027`
+  - q3_cleaningenddate: `23/9/2026` -> `22/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 67 Jurong West Street 52 Blk 505:
+  - q1_cleaningstartdate: `30/3/2026` -> `01/03/2027`
+  - q1_cleaningenddate: `31/3/2026` -> `02/03/2027`
+  - q2_cleaningstartdate: `8/6/2026` -> `21/06/2027`
+  - q2_cleaningenddate: `9/6/2026` -> `22/06/2027`
+  - q3_cleaningstartdate: `14/9/2026` -> `06/09/2027`
+  - q3_cleaningenddate: `15/9/2026` -> `07/09/2027`
+  - other_works_startdate: `9/9/2024` -> `TBC`
+  - other_works_enddate: `8/12/2024` -> `TBC`
+  - remarks_other_works: `Repairs and Redecoration` -> `nil`
+
+🔵 **Changed**: 68 Kallang Estate Fresh Market and Food Centre:
+  - q1_cleaningstartdate: `23/3/2026` -> `15/03/2027`
+  - q1_cleaningenddate: `23/3/2026` -> `15/03/2027`
+  - q2_cleaningstartdate: `22/6/2026` -> `21/06/2027`
+  - q2_cleaningenddate: `22/6/2026` -> `21/06/2027`
+  - q3_cleaningstartdate: `14/9/2026` -> `20/09/2027`
+  - q3_cleaningenddate: `14/9/2026` -> `20/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 69 Kampung Admiralty Hawker Centre:
+  - q1_cleaningstartdate: `4/3/2026` -> `17/03/2027`
+  - q1_cleaningenddate: `5/3/2026` -> `18/03/2027`
+  - q2_cleaningstartdate: `20/5/2026` -> `23/06/2027`
+  - q2_cleaningenddate: `21/5/2026` -> `24/06/2027`
+  - q3_cleaningstartdate: `2/9/2026` -> `01/09/2027`
+  - q3_cleaningenddate: `3/9/2026` -> `02/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 70 Margaret Drive Hawker Centre:
+  - q1_cleaningstartdate: `9/2/2026` -> `22/02/2027`
+  - q1_cleaningenddate: `9/2/2026` -> `23/02/2027`
+  - q2_cleaningstartdate: `18/5/2026` -> `03/05/2027`
+  - q2_cleaningenddate: `20/5/2026` -> `03/05/2027`
+  - q3_cleaningstartdate: `3/8/2026` -> `23/08/2027`
+  - q3_cleaningenddate: `3/8/2026` -> `25/08/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 71 Marine Parade Central Blk 84 (84 Marine Parade Central Market and Food Centre):
+  - q1_cleaningstartdate: `9/3/2026` -> `01/03/2027`
+  - q1_cleaningenddate: `10/3/2026` -> `02/03/2027`
+  - q2_cleaningstartdate: `8/6/2026` -> `07/06/2027`
+  - q2_cleaningenddate: `9/6/2026` -> `08/06/2027`
+  - q3_cleaningstartdate: `14/9/2026` -> `20/09/2027`
+  - q3_cleaningenddate: `17/9/2026` -> `23/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 72 Marine Terrace Blk 50A (50A Marine Terrace):
+  - q1_cleaningstartdate: `16/3/2026` -> `15/03/2027`
+  - q1_cleaningenddate: `17/3/2026` -> `16/03/2027`
+  - q2_cleaningstartdate: `22/6/2026` -> `14/06/2027`
+  - q2_cleaningenddate: `23/6/2026` -> `15/06/2027`
+  - q3_cleaningstartdate: `28/9/2026` -> `27/09/2027`
+  - q3_cleaningenddate: `29/9/2026` -> `28/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 73 Market Street Hawker Centre:
+  - q1_cleaningstartdate: `28/3/2026` -> `20/03/2027`
+  - q1_cleaningenddate: `28/3/2026` -> `20/03/2027`
+  - q2_cleaningstartdate: `27/6/2026` -> `26/06/2027`
+  - q2_cleaningenddate: `27/6/2026` -> `26/06/2027`
+  - q3_cleaningstartdate: `26/9/2026` -> `25/09/2027`
+  - q3_cleaningenddate: `26/9/2026` -> `25/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 74 Marsiling Lane Blk 20/21:
+  - q1_cleaningstartdate: `9/3/2026` -> `15/03/2027`
+  - q1_cleaningenddate: `10/3/2026` -> `16/03/2027`
+  - q2_cleaningstartdate: `8/6/2026` -> `07/06/2027`
+  - q2_cleaningenddate: `9/6/2026` -> `08/06/2027`
+  - q3_cleaningstartdate: `14/9/2026` -> `06/09/2027`
+  - q3_cleaningenddate: `15/9/2026` -> `07/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 75 Marsiling Mall Hawker Centre:
+  - q1_cleaningstartdate: `2/3/2026` -> `01/03/2027`
+  - q1_cleaningenddate: `3/3/2026` -> `02/03/2027`
+  - q2_cleaningstartdate: `15/6/2026` -> `28/06/2027`
+  - q2_cleaningenddate: `16/6/2026` -> `29/06/2027`
+  - q3_cleaningstartdate: `7/9/2026` -> `13/09/2027`
+  - q3_cleaningenddate: `8/9/2026` -> `14/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 76 Maxwell Food Centre (Kim Hua Market):
+  - q1_cleaningstartdate: `9/3/2026` -> `15/03/2027`
+  - q1_cleaningenddate: `9/3/2026` -> `15/03/2027`
+  - q2_cleaningstartdate: `15/6/2026` -> `31/05/2027`
+  - q2_cleaningenddate: `15/6/2026` -> `31/05/2027`
+  - q3_cleaningstartdate: `14/9/2026` -> `27/09/2027`
+  - q3_cleaningenddate: `16/9/2026` -> `29/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 77 Mei Chin Road Blk 159 (Mei Chin Road Market):
+  - q1_cleaningstartdate: `9/3/2026` -> `22/02/2027`
+  - q1_cleaningenddate: `10/3/2026` -> `23/02/2027`
+  - q2_cleaningstartdate: `8/6/2026` -> `07/06/2027`
+  - q2_cleaningenddate: `9/6/2026` -> `08/06/2027`
+  - q3_cleaningstartdate: `21/9/2026` -> `27/09/2027`
+  - q3_cleaningenddate: `22/9/2026` -> `28/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 78 New Market Road Blk 32 (People's Park Food Centre):
+  - q1_cleaningstartdate: `16/3/2026` -> `01/03/2027`
+  - q1_cleaningenddate: `17/3/2026` -> `02/03/2027`
+  - q2_cleaningstartdate: `8/6/2026` -> `07/06/2027`
+  - q2_cleaningenddate: `9/6/2026` -> `08/06/2027`
+  - q3_cleaningstartdate: `7/9/2026` -> `06/09/2027`
+  - q3_cleaningenddate: `8/9/2026` -> `07/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 79 New Upper Changi Road Blk 208B (Bedok Interchange Hawker Centre):
+  - q1_cleaningstartdate: `16/3/2026` -> `15/03/2027`
+  - q1_cleaningenddate: `17/3/2026` -> `16/03/2027`
+  - q2_cleaningstartdate: `15/6/2026` -> `07/06/2027`
+  - q2_cleaningenddate: `16/6/2026` -> `08/06/2027`
+  - q3_cleaningstartdate: `7/9/2026` -> `13/09/2027`
+  - q3_cleaningenddate: `8/9/2026` -> `14/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 80 New Upper Changi Road Blk 58:
+  - q1_cleaningstartdate: `23/3/2026` -> `15/03/2027`
+  - q1_cleaningenddate: `23/3/2026` -> `15/03/2027`
+  - q2_cleaningstartdate: `8/6/2026` -> `14/06/2027`
+  - q2_cleaningenddate: `8/6/2026` -> `14/06/2027`
+  - q3_cleaningstartdate: `14/9/2026` -> `06/09/2027`
+  - q3_cleaningenddate: `14/9/2026` -> `06/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 81 Newton Food Centre:
+  - q1_cleaningstartdate: `9/3/2026` -> `08/03/2027`
+  - q1_cleaningenddate: `10/3/2026` -> `09/03/2027`
+  - q2_cleaningstartdate: `8/6/2026` -> `07/06/2027`
+  - q2_cleaningenddate: `9/6/2026` -> `08/06/2027`
+  - q3_cleaningstartdate: `2/9/2026` -> `22/08/2027`
+  - q3_cleaningenddate: `4/9/2026` -> `24/08/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 82 North Bridge Road Market:
+  - q1_cleaningstartdate: `9/2/2026` -> `22/02/2027`
+  - q1_cleaningenddate: `9/2/2026` -> `23/02/2027`
+  - q2_cleaningstartdate: `11/5/2026` -> `10/05/2027`
+  - q2_cleaningenddate: `11/5/2026` -> `10/05/2027`
+  - q3_cleaningstartdate: `3/8/2026` -> `06/09/2027`
+  - q3_cleaningenddate: `5/8/2026` -> `08/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 83 Old Airport Road Blk 51 (51 Old Airport Road Food Centre and Shopping Mall):
+  - q1_cleaningstartdate: `16/3/2026` -> `22/03/2027`
+  - q1_cleaningenddate: `19/3/2026` -> `25/03/2027`
+  - q2_cleaningstartdate: `8/6/2026` -> `14/06/2027`
+  - q2_cleaningenddate: `11/6/2026` -> `17/06/2027`
+  - q3_cleaningstartdate: `28/9/2026` -> `27/09/2027`
+  - q3_cleaningenddate: `1/10/2026` -> `30/09/2027`
+  - other_works_startdate: `1/6/2024` -> `TBC`
+  - other_works_enddate: `30/9/2024` -> `TBC`
+  - remarks_other_works: `Repairs and Redecoration` -> `nil`
+
+🔵 **Changed**: 84 One Punggol Hawker Centre:
+  - q1_cleaningstartdate: `4/3/2026` -> `08/03/2027`
+  - q1_cleaningenddate: `5/3/2026` -> `09/03/2027`
+  - q2_cleaningstartdate: `2/6/2026` -> `07/06/2027`
+  - q2_cleaningenddate: `3/6/2026` -> `08/06/2027`
+  - q3_cleaningstartdate: `7/9/2026` -> `06/09/2027`
+  - q3_cleaningenddate: `8/9/2026` -> `07/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 85 Pasir Panjang Food Centre:
+  - q1_cleaningstartdate: `TBC` -> `22/02/2027`
+  - q1_cleaningenddate: `TBC` -> `22/02/2027`
+  - q2_cleaningstartdate: `25/5/2026` -> `24/05/2027`
+  - q2_cleaningenddate: `25/5/2026` -> `24/05/2027`
+  - q3_cleaningstartdate: `24/8/2026` -> `23/08/2027`
+  - q3_cleaningenddate: `25/8/2026` -> `24/08/2027`
+  - other_works_startdate: `1/12/2025` -> `TBC`
+  - other_works_enddate: `28/2/2026` -> `TBC`
+  - remarks_other_works: `Repairs and Redecoration` -> `nil`
+
+🔵 **Changed**: 86 Pasir Ris Central Hawker Centre:
+  - q1_cleaningstartdate: `23/2/2026` -> `15/02/2027`
+  - q1_cleaningenddate: `24/2/2026` -> `16/02/2027`
+  - q2_cleaningstartdate: `18/5/2026` -> `17/05/2027`
+  - q2_cleaningenddate: `19/5/2026` -> `18/05/2027`
+  - q3_cleaningstartdate: `17/8/2026` -> `16/08/2027`
+  - q3_cleaningenddate: `18/8/2026` -> `17/08/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 87 Punggol Coast Hawker Centre:
+  - q1_cleaningstartdate: `23/3/2026` -> `22/02/2027`
+  - q1_cleaningenddate: `25/3/2026` -> `24/02/2027`
+  - q2_cleaningstartdate: `22/6/2026` -> `24/05/2027`
+  - q2_cleaningenddate: `24/6/2026` -> `26/05/2027`
+  - q3_cleaningstartdate: `28/9/2026` -> `23/08/2027`
+  - q3_cleaningenddate: `30/9/2026` -> `25/08/2027`
+  - other_works_startdate: `22/7/2025` -> `TBC`
+  - other_works_enddate: `24/7/2025` -> `TBC`
+  - remarks_other_works: `This hawker centre will commence its operations on 25 Jul 2025.` -> `nil`
+
+🔵 **Changed**: 88 Queen Street Blk 270 (Albert Centre):
+  - q1_cleaningstartdate: `30/3/2026` -> `15/03/2027`
+  - q1_cleaningenddate: `31/3/2026` -> `16/03/2027`
+  - q2_cleaningstartdate: `22/6/2026` -> `24/05/2027`
+  - q2_cleaningenddate: `23/6/2026` -> `25/05/2027`
+  - q3_cleaningstartdate: `28/9/2026` -> `06/09/2027`
+  - q3_cleaningenddate: `30/9/2026` -> `08/09/2027`
+  - other_works_startdate: `5/2/2025` -> `TBC`
+  - other_works_enddate: `4/5/2025` -> `TBC`
+  - remarks_other_works: `Repairs and Redecoration` -> `nil`
+
+🔵 **Changed**: 89 Redhill Lane Blk 79 (Redhill Market):
+  - q1_cleaningstartdate: `TBC` -> `04/01/2027`
+  - q1_cleaningenddate: `TBC` -> `05/01/2027`
+  - q2_cleaningstartdate: `13/4/2026` -> `12/04/2027`
+  - q2_cleaningenddate: `14/4/2026` -> `14/04/2027`
+  - q3_cleaningstartdate: `20/7/2026` -> `05/07/2027`
+  - q3_cleaningenddate: `22/7/2026` -> `06/07/2027`
+  - other_works_startdate: `1/10/2025` -> `TBC`
+  - other_works_enddate: `31/12/2025` -> `TBC`
+  - remarks_other_works: `Repairs and Redecoration` -> `nil`
+
+🔵 **Changed**: 90 Redhill Lane Blk 85 (Redhill Food Centre):
+  - q1_cleaningstartdate: `TBC` -> `04/01/2027`
+  - q1_cleaningenddate: `TBC` -> `05/01/2027`
+  - q2_cleaningstartdate: `13/4/2026` -> `12/04/2027`
+  - q2_cleaningenddate: `14/4/2026` -> `14/04/2027`
+  - q3_cleaningstartdate: `20/7/2026` -> `05/07/2027`
+  - q3_cleaningenddate: `22/7/2026` -> `06/07/2027`
+  - other_works_startdate: `1/10/2025` -> `TBC`
+  - other_works_enddate: `31/12/2025` -> `TBC`
+  - remarks_other_works: `Repairs and Redecoration` -> `nil`
+
+🔵 **Changed**: 91 Sembawang Hills Food Centre (Jalan Leban Food Centre):
+  - q1_cleaningstartdate: `5/1/2026` -> `04/01/2027`
+  - q1_cleaningenddate: `7/1/2026` -> `06/01/2027`
+  - q2_cleaningstartdate: `13/4/2026` -> `26/04/2027`
+  - q2_cleaningenddate: `13/4/2026` -> `26/04/2027`
+  - q3_cleaningstartdate: `13/7/2026` -> `12/07/2027`
+  - q3_cleaningenddate: `13/7/2026` -> `12/07/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 92 Senja Hawker Centre:
+  - q1_cleaningstartdate: `2/3/2026` -> `15/03/2027`
+  - q1_cleaningenddate: `3/3/2026` -> `16/03/2027`
+  - q2_cleaningstartdate: `22/6/2026` -> `31/05/2027`
+  - q2_cleaningenddate: `23/6/2026` -> `01/06/2027`
+  - q3_cleaningstartdate: `31/8/2026` -> `30/08/2027`
+  - q3_cleaningenddate: `1/9/2026` -> `31/08/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 93 Serangoon Garden Market:
+  - q1_cleaningstartdate: `16/3/2026` -> `01/03/2027`
+  - q1_cleaningenddate: `17/3/2026` -> `01/03/2027`
+  - q2_cleaningstartdate: `25/5/2026` -> `07/06/2027`
+  - q2_cleaningenddate: `25/5/2026` -> `08/06/2027`
+  - q3_cleaningstartdate: `TBC` -> `06/09/2027`
+  - q3_cleaningenddate: `TBC` -> `06/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 94 Shunfu Road Blk 320 (Shunfu Mart):
+  - q1_cleaningstartdate: `16/3/2026` -> `15/03/2027`
+  - q1_cleaningenddate: `16/3/2026` -> `15/03/2027`
+  - q2_cleaningstartdate: `8/6/2026` -> `07/06/2027`
+  - q2_cleaningenddate: `9/6/2026` -> `08/06/2027`
+  - q3_cleaningstartdate: `7/9/2026` -> `06/09/2027`
+  - q3_cleaningenddate: `7/9/2026` -> `06/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 95 Sims Place Blk 49 (Sims Vista Market and Food Centre):
+  - q1_cleaningstartdate: `23/3/2026` -> `15/03/2027`
+  - q1_cleaningenddate: `24/3/2026` -> `16/03/2027`
+  - q2_cleaningstartdate: `22/6/2026` -> `21/06/2027`
+  - q2_cleaningenddate: `23/6/2026` -> `22/06/2027`
+  - q3_cleaningstartdate: `TBC` -> `20/09/2027`
+  - q3_cleaningenddate: `TBC` -> `21/09/2027`
+  - other_works_startdate: `14/12/2026` -> `TBC`
+  - other_works_enddate: `16/12/2026` -> `TBC`
+
+🔵 **Changed**: 96 Smith Street Blk 335 (Chinatown Complex Market):
+  - q1_cleaningstartdate: `23/3/2026` -> `29/03/2027`
+  - q1_cleaningenddate: `25/3/2026` -> `31/03/2027`
+  - q2_cleaningstartdate: `22/6/2026` -> `14/06/2027`
+  - q2_cleaningenddate: `23/6/2026` -> `15/06/2027`
+  - q3_cleaningstartdate: `31/8/2026` -> `20/09/2027`
+  - q3_cleaningenddate: `1/9/2026` -> `21/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 97 Taman Jurong Market and Food Centre:
+  - q1_cleaningstartdate: `9/3/2026` -> `01/03/2027`
+  - q1_cleaningenddate: `10/3/2026` -> `02/03/2027`
+  - q2_cleaningstartdate: `1/6/2026` -> `31/05/2027`
+  - q2_cleaningenddate: `2/6/2026` -> `01/06/2027`
+  - q3_cleaningstartdate: `31/8/2026` -> `06/09/2027`
+  - q3_cleaningenddate: `2/9/2026` -> `08/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 98 Tampines Street 11 Blk 137 (Tampines Round Market and Food Centre):
+  - q1_cleaningstartdate: `23/3/2026` -> `29/03/2027`
+  - q1_cleaningenddate: `25/3/2026` -> `31/03/2027`
+  - q2_cleaningstartdate: `22/6/2026` -> `28/06/2027`
+  - q2_cleaningenddate: `25/6/2026` -> `30/06/2027`
+  - q3_cleaningstartdate: `28/9/2026` -> `27/09/2027`
+  - q3_cleaningenddate: `2/10/2026` -> `30/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 99 Tanglin Halt Market:
+  - q1_cleaningstartdate: `2/3/2026` -> `01/03/2027`
+  - q1_cleaningenddate: `2/3/2026` -> `01/03/2027`
+  - q2_cleaningstartdate: `1/6/2026` -> `07/06/2027`
+  - q2_cleaningenddate: `1/6/2026` -> `07/06/2027`
+  - q3_cleaningstartdate: `14/9/2026` -> `13/09/2027`
+  - q3_cleaningenddate: `14/9/2026` -> `13/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 100 Tanjong Pagar Plaza Blk 6 (Blk 6 Tanjong Pagar Plaza Market and Food Centre):
+  - q1_cleaningstartdate: `14/3/2026` -> `13/03/2027`
+  - q1_cleaningenddate: `14/3/2026` -> `13/03/2027`
+  - q2_cleaningstartdate: `20/6/2026` -> `12/06/2027`
+  - q2_cleaningenddate: `20/6/2026` -> `12/06/2027`
+  - q3_cleaningstartdate: `12/9/2026` -> `11/09/2027`
+  - q3_cleaningenddate: `12/9/2026` -> `11/09/2027`
+  - other_works_startdate: `14/10/2024` -> `TBC`
+  - other_works_enddate: `14/12/2024` -> `TBC`
+  - remarks_other_works: `Repairs and Redecoration` -> `nil`
+
+🔵 **Changed**: 101 Teban Gardens Road Blk 37A (Teban Gardens Market and Food Centre):
+  - q1_cleaningstartdate: `TBC` -> `15/03/2027`
+  - q1_cleaningenddate: `TBC` -> `16/03/2027`
+  - q2_cleaningstartdate: `22/6/2026` -> `21/06/2027`
+  - q2_cleaningenddate: `23/6/2026` -> `22/06/2027`
+  - q3_cleaningstartdate: `TBC` -> `20/09/2027`
+  - q3_cleaningenddate: `TBC` -> `21/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 102 Telok Blangah Crescent Blk 11 (11 Telok Blangah Crescent Market and Food Centre):
+  - q1_cleaningstartdate: `23/3/2026` -> `29/03/2027`
+  - q1_cleaningenddate: `24/3/2026` -> `30/03/2027`
+  - q2_cleaningstartdate: `22/6/2026` -> `26/06/2027`
+  - q2_cleaningenddate: `23/6/2026` -> `27/06/2027`
+  - q3_cleaningstartdate: `28/9/2026` -> `20/09/2027`
+  - q3_cleaningenddate: `29/9/2026` -> `21/09/2027`
+  - other_works_startdate: `2/5/2024` -> `TBC`
+  - other_works_enddate: `30/6/2024` -> `TBC`
+  - remarks_other_works: `Repairs and Redecoration` -> `nil`
+
+🔵 **Changed**: 103 Telok Blangah Drive Blk 79 (Telok Blangah Food Centre):
+  - q1_cleaningstartdate: `9/2/2026` -> `01/03/2027`
+  - q1_cleaningenddate: `9/2/2026` -> `01/03/2027`
+  - q2_cleaningstartdate: `11/5/2026` -> `TBC`
+  - q2_cleaningenddate: `11/5/2026` -> `TBC`
+  - q3_cleaningstartdate: `17/8/2026` -> `TBC`
+  - q3_cleaningenddate: `18/8/2026` -> `TBC`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 104 Telok Blangah Drive Blk 82 (Telok Blangah Market):
+  - q1_cleaningstartdate: `9/2/2026` -> `01/03/2027`
+  - q1_cleaningenddate: `9/2/2026` -> `01/03/2027`
+  - q2_cleaningstartdate: `11/5/2026` -> `TBC`
+  - q2_cleaningenddate: `11/5/2026` -> `TBC`
+  - q3_cleaningstartdate: `17/8/2026` -> `TBC`
+  - q3_cleaningenddate: `18/8/2026` -> `TBC`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 105 Telok Blangah Rise Blk 36 (Telok Blangah Rise Market):
+  - q1_cleaningstartdate: `5/1/2026` -> `15/03/2027`
+  - q1_cleaningenddate: `5/1/2026` -> `15/03/2027`
+  - q2_cleaningstartdate: `20/4/2026` -> `21/06/2027`
+  - q2_cleaningenddate: `20/4/2026` -> `21/06/2027`
+  - q3_cleaningstartdate: `20/7/2026` -> `06/09/2027`
+  - q3_cleaningenddate: `20/7/2026` -> `06/09/2027`
+  - other_works_startdate: `1/11/2026` -> `TBC`
+  - other_works_enddate: `31/12/2026` -> `TBC`
+  - remarks_other_works: `Repairs and Redecoration` -> `nil`
+
+🔵 **Changed**: 106 The Hawker Centre @ Our Tampines Hub:
+  - q1_cleaningstartdate: `3/2/2026` -> `02/02/2027`
+  - q1_cleaningenddate: `4/2/2026` -> `03/02/2027`
+  - q2_cleaningstartdate: `5/5/2026` -> `04/05/2027`
+  - q2_cleaningenddate: `6/5/2026` -> `05/05/2027`
+  - q3_cleaningstartdate: `4/8/2026` -> `03/08/2027`
+  - q3_cleaningenddate: `5/8/2026` -> `04/08/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 107 Tiong Bahru Market:
+  - q1_cleaningstartdate: `23/3/2026` -> `22/02/2027`
+  - q1_cleaningenddate: `24/3/2026` -> `23/02/2027`
+  - q2_cleaningstartdate: `25/5/2026` -> `10/05/2027`
+  - q2_cleaningenddate: `25/5/2026` -> `10/05/2027`
+  - q3_cleaningstartdate: `20/7/2026` -> `12/07/2027`
+  - q3_cleaningenddate: `20/7/2026` -> `12/07/2027`
+  - other_works_startdate: `14/4/2025` -> `TBC`
+  - other_works_enddate: `13/7/2025` -> `TBC`
+  - remarks_other_works: `Repairs and Redecoration` -> `nil`
+
+🔵 **Changed**: 108 Toa Payoh Lorong 1 Blk 127 (Toa Payoh West Market and Food Court):
+  - q1_cleaningstartdate: `9/3/2026` -> `15/03/2027`
+  - q1_cleaningenddate: `9/3/2026` -> `15/03/2027`
+  - q2_cleaningstartdate: `22/6/2026` -> `21/06/2027`
+  - q2_cleaningenddate: `25/6/2026` -> `24/06/2027`
+  - q3_cleaningstartdate: `21/9/2026` -> `20/09/2027`
+  - q3_cleaningenddate: `21/9/2026` -> `20/09/2027`
+  - other_works_startdate: `2/6/2025` -> `TBC`
+  - other_works_enddate: `31/7/2025` -> `TBC`
+  - remarks_other_works: `Repairs and Redecoration` -> `nil`
+
+🔵 **Changed**: 109 Toa Payoh Lorong 4 Blk 74 (Toa Payoh Vista Market):
+  - q1_cleaningstartdate: `26/1/2026` -> `22/02/2027`
+  - q1_cleaningenddate: `26/1/2026` -> `22/02/2027`
+  - q2_cleaningstartdate: `13/4/2026` -> `24/05/2027`
+  - q2_cleaningenddate: `13/4/2026` -> `24/05/2027`
+  - q3_cleaningstartdate: `20/7/2026` -> `23/08/2027`
+  - q3_cleaningenddate: `20/7/2026` -> `23/08/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 110 Toa Payoh Lorong 4 Blk 93:
+  - q1_cleaningstartdate: `23/3/2026` -> `29/03/2027`
+  - q1_cleaningenddate: `25/3/2026` -> `29/03/2027`
+  - q2_cleaningstartdate: `1/6/2026` -> `14/06/2027`
+  - q2_cleaningenddate: `1/6/2026` -> `16/06/2027`
+  - q3_cleaningstartdate: `28/9/2026` -> `06/09/2027`
+  - q3_cleaningenddate: `28/9/2026` -> `06/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 111 Toa Payoh Lorong 5 Blk 75:
+  - q1_cleaningstartdate: `9/3/2026` -> `01/03/2027`
+  - q1_cleaningenddate: `9/3/2026` -> `01/03/2027`
+  - q2_cleaningstartdate: `8/6/2026` -> `07/06/2027`
+  - q2_cleaningenddate: `8/6/2026` -> `07/06/2027`
+  - q3_cleaningstartdate: `14/9/2026` -> `06/09/2027`
+  - q3_cleaningenddate: `14/9/2026` -> `06/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 112 Toa Payoh Lorong 7 Blk 22 (Kim Keat Palm Market and Food Centre):
+  - q1_cleaningstartdate: `16/3/2026` -> `15/03/2027`
+  - q1_cleaningenddate: `17/3/2026` -> `16/03/2027`
+  - q2_cleaningstartdate: `8/6/2026` -> `14/06/2027`
+  - q2_cleaningenddate: `9/6/2026` -> `15/06/2027`
+  - q3_cleaningstartdate: `TBC` -> `13/09/2027`
+  - q3_cleaningenddate: `TBC` -> `14/09/2027`
+  - other_works_startdate: `14/9/2026` -> `TBC`
+  - other_works_enddate: `13/12/2026` -> `TBC`
+  - remarks_other_works: `Repairs and Redecoration` -> `nil`
+
+🔵 **Changed**: 113 Toa Payoh Lorong 8 Blk 210:
+  - q1_cleaningstartdate: `12/1/2026` -> `11/01/2027`
+  - q1_cleaningenddate: `14/1/2026` -> `12/01/2027`
+  - q2_cleaningstartdate: `20/4/2026` -> `12/04/2027`
+  - q2_cleaningenddate: `21/4/2026` -> `13/04/2027`
+  - q3_cleaningstartdate: `6/7/2026` -> `12/07/2027`
+  - q3_cleaningenddate: `7/7/2026` -> `13/07/2027`
+  - other_works_startdate: `22/9/2025` -> `TBC`
+  - other_works_enddate: `24/11/2025` -> `TBC`
+  - remarks_other_works: `Repairs and Redecoration` -> `nil`
+
+🔵 **Changed**: 114 Upper Boon Keng Road Blk 17 (Blk 17 Upper Boon Keng Market and Food Centre):
+  - q1_cleaningstartdate: `16/3/2026` -> `01/03/2027`
+  - q1_cleaningenddate: `17/3/2026` -> `02/03/2027`
+  - q2_cleaningstartdate: `8/6/2026` -> `07/06/2027`
+  - q2_cleaningenddate: `9/6/2026` -> `08/06/2027`
+  - q3_cleaningstartdate: `7/9/2026` -> `27/09/2027`
+  - q3_cleaningenddate: `8/9/2026` -> `28/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 115 Upper Cross Street Blk 531A (Hong Lim Food Centre and Market):
+  - q1_cleaningstartdate: `TBC` -> `04/01/2027`
+  - q1_cleaningenddate: `TBC` -> `05/01/2027`
+  - q2_cleaningstartdate: `13/4/2026` -> `12/04/2027`
+  - q2_cleaningenddate: `14/4/2026` -> `13/04/2027`
+  - q3_cleaningstartdate: `6/7/2026` -> `05/07/2027`
+  - q3_cleaningenddate: `7/7/2026` -> `06/07/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 116 West Coast Drive Blk 502 (Ayer Rajah Market):
+  - q1_cleaningstartdate: `23/3/2026` -> `15/03/2027`
+  - q1_cleaningenddate: `23/3/2026` -> `15/03/2027`
+  - q2_cleaningstartdate: `8/6/2026` -> `14/06/2027`
+  - q2_cleaningenddate: `8/6/2026` -> `14/06/2027`
+  - q3_cleaningstartdate: `14/9/2026` -> `06/09/2027`
+  - q3_cleaningenddate: `14/9/2026` -> `06/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 117 West Coast Drive Blk 503 (Ayer Rajah Food Centre):
+  - q1_cleaningstartdate: `23/3/2026` -> `15/03/2027`
+  - q1_cleaningenddate: `24/3/2026` -> `16/03/2027`
+  - q2_cleaningstartdate: `8/6/2026` -> `14/06/2027`
+  - q2_cleaningenddate: `9/6/2026` -> `15/06/2027`
+  - q3_cleaningstartdate: `14/9/2026` -> `06/09/2027`
+  - q3_cleaningenddate: `15/9/2026` -> `07/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 118 Whampoa Drive Blk 90 (Whampoa Drive Makan Place/Whampoa Food Centre):
+  - q1_cleaningstartdate: `24/3/2026` -> `30/03/2027`
+  - q1_cleaningenddate: `24/3/2026` -> `30/03/2027`
+  - q2_cleaningstartdate: `23/6/2026` -> `22/06/2027`
+  - q2_cleaningenddate: `23/6/2026` -> `22/06/2027`
+  - q3_cleaningstartdate: `21/9/2026` -> `27/09/2027`
+  - q3_cleaningenddate: `23/9/2026` -> `29/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 119 Whampoa Drive Blk 91/92 (Whampoa Drive Makan Place/Whampoa Market):
+  - q1_cleaningstartdate: `23/3/2026` -> `29/03/2027`
+  - q1_cleaningenddate: `23/3/2026` -> `29/03/2027`
+  - q2_cleaningstartdate: `22/6/2026` -> `21/06/2027`
+  - q2_cleaningenddate: `22/6/2026` -> `21/06/2027`
+  - q3_cleaningstartdate: `14/9/2026` -> `20/09/2027`
+  - q3_cleaningenddate: `15/9/2026` -> `21/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 120 Woodleigh Village Hawker Centre:
+  - q1_cleaningstartdate: `23/3/2026` -> `29/03/2027`
+  - q1_cleaningenddate: `24/3/2026` -> `30/03/2027`
+  - q2_cleaningstartdate: `2/6/2026` -> `21/06/2027`
+  - q2_cleaningenddate: `3/6/2026` -> `22/06/2027`
+  - q3_cleaningstartdate: `7/9/2026` -> `20/09/2027`
+  - q3_cleaningenddate: `8/9/2026` -> `21/09/2027`
+  - other_works_startdate: `2/9/2024` -> `TBC`
+  - other_works_enddate: `4/9/2024` -> `TBC`
+  - remarks_other_works: `This hawker centre will commence its operations on 5 Sep 2024. ` -> `nil`
+
+🔵 **Changed**: 121 Yishun Park Hawker Centre:
+  - q1_cleaningstartdate: `9/3/2026` -> `08/03/2027`
+  - q1_cleaningenddate: `10/3/2026` -> `09/03/2027`
+  - q2_cleaningstartdate: `8/6/2026` -> `07/06/2027`
+  - q2_cleaningenddate: `9/6/2026` -> `08/06/2027`
+  - q3_cleaningstartdate: `21/9/2026` -> `06/09/2027`
+  - q3_cleaningenddate: `22/9/2026` -> `07/09/2027`
+  - other_works_startdate: `29/7/2024` -> `TBC`
+  - other_works_enddate: `28/10/2024` -> `TBC`
+  - remarks_other_works: `Repairs and Redecoration` -> `nil`
+
+🔵 **Changed**: 122 Yishun Ring Road Blk 104/105 (Chong Pang Market and Food Centre):
+  - q1_cleaningstartdate: `23/3/2026` -> `22/02/2027`
+  - q1_cleaningenddate: `24/3/2026` -> `23/02/2027`
+  - q2_cleaningstartdate: `22/6/2026` -> `10/05/2027`
+  - q2_cleaningenddate: `23/6/2026` -> `11/05/2027`
+  - q3_cleaningstartdate: `14/9/2026` -> `TBC`
+  - q3_cleaningenddate: `17/9/2026` -> `TBC`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
+🔵 **Changed**: 123 Zion Riverside Food Centre:
+  - q1_cleaningstartdate: `30/3/2026` -> `01/03/2027`
+  - q1_cleaningenddate: `31/3/2026` -> `02/03/2027`
+  - q2_cleaningstartdate: `3/6/2026` -> `09/06/2027`
+  - q2_cleaningenddate: `4/6/2026` -> `10/06/2027`
+  - q3_cleaningstartdate: `30/8/2026` -> `06/09/2027`
+  - q3_cleaningenddate: `1/9/2026` -> `07/09/2027`
+  - other_works_startdate: `NA` -> `TBC`
+  - other_works_enddate: `NA` -> `TBC`
+
 ## 2026-12-14
 
 
